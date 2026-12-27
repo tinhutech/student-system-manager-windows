@@ -75,7 +75,7 @@ public class FrmDiem : Form
         _luoi.SelectionChanged += (_, _) => DoDuLieuLenForm();
 
         _cboLocHocKy.Items.Add(new MucChon(string.Empty, "Tất cả học kỳ"));
-        for (var hk = 1; hk <= 8; hk++)
+        for (var hk = 1; hk <= 12; hk++)
             _cboLocHocKy.Items.Add(new MucChon(hk.ToString(), $"Học kỳ {hk}"));
         _cboLocHocKy.SelectedIndex = 0;
 
@@ -256,11 +256,11 @@ public class FrmDiem : Form
             return;
 
         var id = _idDangChon.Value;
-        ThucHien(service => service.Xoa(id), "Đã xóa điểm thành công.");
-        LamMoi();
+        if (ThucHien(service => service.Xoa(id), "Đã xóa điểm thành công."))
+            LamMoi();
     }
 
-    private void ThucHien(Action<DiemService> thaoTac, string thongBaoThanhCong)
+    private bool ThucHien(Action<DiemService> thaoTac, string thongBaoThanhCong)
     {
         try
         {
@@ -269,6 +269,7 @@ public class FrmDiem : Form
             TaiDanhSach();
             _khiDuLieuThayDoi();
             GiaoDien.BaoThanhCong(thongBaoThanhCong);
+            return true;
         }
         catch (ValidationException ex)
         {
@@ -278,10 +279,14 @@ public class FrmDiem : Form
         {
             GiaoDien.BaoLoi($"Có lỗi xảy ra: {ex.Message}");
         }
+        return false;
     }
 
     private void LamMoi()
     {
+        TaiDanhSach();
+        _luoi.ClearSelection();
+        _luoi.CurrentCell = null;
         _idDangChon = null;
         _numHocKy.Value = 1;
         _numQuaTrinh.Value = 0;
@@ -291,7 +296,6 @@ public class FrmDiem : Form
         if (_cboLocLop.Items.Count > 0) _cboLocLop.SelectedIndex = 0;
         if (_cboLocMon.Items.Count > 0) _cboLocMon.SelectedIndex = 0;
         _cboLocHocKy.SelectedIndex = 0;
-        TaiDanhSach();
         CapNhatKetQua();
     }
 }

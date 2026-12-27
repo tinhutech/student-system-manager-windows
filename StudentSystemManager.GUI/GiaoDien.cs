@@ -102,7 +102,7 @@ public static class GiaoDien
             DataPropertyName = truong,
             HeaderText = tieuDe,
             Width = rong,
-            SortMode = DataGridViewColumnSortMode.Automatic,
+            SortMode = DataGridViewColumnSortMode.NotSortable,
         };
         cot.DefaultCellStyle.Alignment = canLe;
         if (dinhDang != null)
@@ -215,8 +215,11 @@ public static class GiaoDien
             WrapContents = true,
         };
         var btnThem = TaoNutChinh("Thêm", 104);
-        var btnSua = TaoNutPhu("Sửa", 104);
-        var btnXoa = TaoNutXoa("Xóa", 104);
+        btnThem.BackColor = ColorTranslator.FromHtml("#159947");
+        var btnSua = TaoNutChinh("Sửa", 104);
+        btnSua.BackColor = ColorTranslator.FromHtml("#E67E22");
+        var btnXoa = TaoNutChinh("Xóa", 104);
+        btnXoa.BackColor = Do;
         var btnLamMoi = TaoNutPhu("Làm mới", 104);
         btnThem.Click += khiThem;
         btnSua.Click += khiSua;
@@ -275,25 +278,26 @@ public static class GiaoDien
         var vungChinh = new TableLayoutPanel
         {
             Dock = DockStyle.Fill,
-            ColumnCount = 2,
-            RowCount = 1,
+            ColumnCount = 1,
+            RowCount = 2,
             Margin = new Padding(0),
         };
-        vungChinh.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 66F));
-        vungChinh.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 34F));
+        vungChinh.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        vungChinh.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
 
         var theLuoi = TaoThe(6);
         theLuoi.Dock = DockStyle.Fill;
+        theLuoi.Margin = new Padding(0, 0, 12, 12);
         theLuoi.Controls.Add(luoi);
 
         var theNhap = TaoThe(16);
-        theNhap.Dock = DockStyle.Fill;
-        theNhap.Margin = new Padding(0, 0, 0, 12);
-        theNhap.AutoScroll = true;
+        theNhap.Dock = DockStyle.Top;
+        theNhap.AutoSize = true;
+        theNhap.Margin = new Padding(0, 0, 12, 12);
         theNhap.Controls.Add(formNhap);
 
-        vungChinh.Controls.Add(theLuoi, 0, 0);
-        vungChinh.Controls.Add(theNhap, 1, 0);
+        vungChinh.Controls.Add(theNhap, 0, 0);
+        vungChinh.Controls.Add(theLuoi, 0, 1);
 
         boCuc.Controls.Add(TaoTieuDeForm(tieuDe), 0, 0);
         boCuc.Controls.Add(thanhTimKiem, 0, 1);
@@ -309,10 +313,10 @@ public static class GiaoDien
         {
             Dock = DockStyle.Fill,
             Padding = new Padding(0, 8, 0, 8),
-            WrapContents = false,
+            WrapContents = true,
         };
 
-        oTuKhoa.Width = 300;
+        oTuKhoa.Width = 260;
         oTuKhoa.Height = 34;
         oTuKhoa.Font = FontThuong;
         oTuKhoa.PlaceholderText = goiY;
@@ -334,7 +338,7 @@ public static class GiaoDien
         thanh.Controls.Add(btnTim);
         foreach (var loc in boLoc)
         {
-            loc.Width = 240;
+            loc.Width = 200;
             loc.Height = 34;
             loc.Margin = new Padding(0, 0, 10, 0);
             thanh.Controls.Add(loc);

@@ -165,11 +165,11 @@ public class FrmLop : Form
                 $"Bạn có chắc chắn muốn xóa lớp \"{_txtTenLop.Text.Trim()}\" ({ma}) không?"))
             return;
 
-        ThucHien(service => service.Xoa(ma), "Đã xóa lớp thành công.");
-        LamMoi();
+        if (ThucHien(service => service.Xoa(ma), "Đã xóa lớp thành công."))
+            LamMoi();
     }
 
-    private void ThucHien(Action<LopService> thaoTac, string thongBaoThanhCong)
+    private bool ThucHien(Action<LopService> thaoTac, string thongBaoThanhCong)
     {
         try
         {
@@ -178,6 +178,7 @@ public class FrmLop : Form
             TaiDanhSach();
             _khiDuLieuThayDoi();
             GiaoDien.BaoThanhCong(thongBaoThanhCong);
+            return true;
         }
         catch (ValidationException ex)
         {
@@ -187,15 +188,18 @@ public class FrmLop : Form
         {
             GiaoDien.BaoLoi($"Có lỗi xảy ra: {ex.Message}");
         }
+        return false;
     }
 
     private void LamMoi()
     {
+        TaiDanhSach();
+        _luoi.ClearSelection();
+        _luoi.CurrentCell = null;
         _txtMa.Clear();
         _txtTenLop.Clear();
         _txtKhoaHoc.Clear();
         _txtTimKiem.Clear();
-        TaiDanhSach();
         _txtMa.Focus();
     }
 }

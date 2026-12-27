@@ -73,6 +73,7 @@ public class DiemService
 
     public void Them(Diem diem)
     {
+        diem.Id = 0; // Id do CSDL cap, tranh trung khoa khi form gui kem Id dong dang chon
         KiemTraDuLieu.KiemTraDiem(diem);
         ChuanHoa(diem);
         KiemTraSinhVienVaMonHocTonTai(diem);

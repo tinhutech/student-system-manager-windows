@@ -18,6 +18,16 @@ if errorlevel 1 (
     exit /b 1
 )
 
+dotnet --list-sdks | findstr /B "8." >nul
+if errorlevel 1 (
+    echo [LOI] May chua co .NET SDK 8.0.
+    echo Hay cai .NET SDK 8.0 hoac Visual Studio 2022 roi chay lai.
+    echo Tai tai: https://dotnet.microsoft.com/download/dotnet/8.0
+    echo.
+    pause
+    exit /b 1
+)
+
 echo Dang khoi dong chuong trinh...
 echo Lan chay dau tien se tu tao co so du lieu QuanLySinhVien
 echo tren SQL Server Express LocalDB va nap du lieu mau.

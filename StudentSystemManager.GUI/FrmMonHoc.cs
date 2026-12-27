@@ -191,11 +191,11 @@ public class FrmMonHoc : Form
                 $"Bạn có chắc chắn muốn xóa môn học \"{_txtTenMon.Text.Trim()}\" ({ma}) không?"))
             return;
 
-        ThucHien(service => service.Xoa(ma), "Đã xóa môn học thành công.");
-        LamMoi();
+        if (ThucHien(service => service.Xoa(ma), "Đã xóa môn học thành công."))
+            LamMoi();
     }
 
-    private void ThucHien(Action<MonHocService> thaoTac, string thongBaoThanhCong)
+    private bool ThucHien(Action<MonHocService> thaoTac, string thongBaoThanhCong)
     {
         try
         {
@@ -204,6 +204,7 @@ public class FrmMonHoc : Form
             TaiDanhSach();
             _khiDuLieuThayDoi();
             GiaoDien.BaoThanhCong(thongBaoThanhCong);
+            return true;
         }
         catch (ValidationException ex)
         {
@@ -213,10 +214,14 @@ public class FrmMonHoc : Form
         {
             GiaoDien.BaoLoi($"Có lỗi xảy ra: {ex.Message}");
         }
+        return false;
     }
 
     private void LamMoi()
     {
+        TaiDanhSach();
+        _luoi.ClearSelection();
+        _luoi.CurrentCell = null;
         _txtMa.Clear();
         _txtTenMon.Clear();
         _numTinChi.Value = 3;
@@ -225,7 +230,6 @@ public class FrmMonHoc : Form
         _txtTimKiem.Clear();
         if (_cboLocKhoa.Items.Count > 0)
             _cboLocKhoa.SelectedIndex = 0;
-        TaiDanhSach();
         _txtMa.Focus();
     }
 }

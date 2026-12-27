@@ -7,7 +7,7 @@ namespace StudentSystemManager.GUI;
 public record KetQuaTimKiem(string Loai, string Ma, string Ten, string ThongTin);
 
 /// <summary>
-/// Hộp tìm nhanh toàn cục: tìm sinh viên, giáo viên, lớp, môn học theo mã/tên.
+/// Hộp tìm nhanh toàn cục: tìm sinh viên, giáo viên, lớp, khoa, môn học, điểm theo mã/tên.
 /// Chọn một kết quả (bấm đúp hoặc nút "Mở") để mở đúng tab quản lý.
 /// </summary>
 public class FrmTimKiemNhanh : Form
@@ -39,7 +39,7 @@ public class FrmTimKiemNhanh : Form
         _luoi.CellDoubleClick += (_, _) => ChonKetQua();
 
         var thanhTimKiem = GiaoDien.TaoThanhTimKiem(_txtTuKhoa,
-            "Nhập mã hoặc tên sinh viên, giáo viên, lớp, môn học...",
+            "Nhập mã hoặc tên sinh viên, giáo viên, lớp, khoa, môn học...",
             (_, _) => TimKiem());
         thanhTimKiem.Dock = DockStyle.Top;
         thanhTimKiem.Height = 54;
@@ -93,6 +93,12 @@ public class FrmTimKiemNhanh : Form
             ketQua.AddRange(new LopService(context).TimKiem(tuKhoa)
                 .Select(l => new KetQuaTimKiem("Lớp", l.MaLop, l.TenLop,
                     $"Khoa {l.TenKhoa} - {l.SoSinhVien} sinh viên")));
+            ketQua.AddRange(new KhoaService(context).TimKiem(tuKhoa)
+                .Select(k => new KetQuaTimKiem("Khoa", k.MaKhoa, k.TenKhoa,
+                    $"Trưởng khoa {k.TruongKhoa}")));
+            ketQua.AddRange(new DiemService(context).TimKiem(tuKhoa)
+                .Select(d => new KetQuaTimKiem("Điểm", d.MaSinhVien, d.HoTen,
+                    $"{d.TenMonHoc} - học kỳ {d.HocKy} - tổng kết {d.DiemTongKet:0.0}")));
             ketQua.AddRange(new MonHocService(context).TimKiem(tuKhoa)
                 .Select(m => new KetQuaTimKiem("Môn Học", m.MaMonHoc, m.TenMonHoc,
                     $"Khoa {m.TenKhoa} - {m.SoTinChi} tín chỉ")));

@@ -153,3 +153,26 @@ dotnet test StudentSystemManager.sln
 Bộ kiểm thử gồm kiểm tra dữ liệu nhập, thêm/sửa/xóa/tìm kiếm/lọc cho cả 6 chức
 năng, ràng buộc xóa, tính điểm tổng kết/xếp loại, trùng điểm và xuất báo cáo
 PDF/Excel (mở lại file để đọc kiểm tra).
+
+## Hình ảnh giao diện
+
+### Sinh Viên
+![Quản lý Sinh Viên](screenshots/01-sinh-vien.png)
+
+### Giáo Viên
+![Quản lý Giáo Viên](screenshots/02-giao-vien.png)
+
+### Lớp
+![Quản lý Lớp](screenshots/03-lop.png)
+
+### Khoa
+![Quản lý Khoa](screenshots/04-khoa.png)
+
+### Môn Học
+![Quản lý Môn Học](screenshots/05-mon-hoc.png)
+
+### Điểm
+![Quản lý Điểm](screenshots/06-diem.png)
+
+### Báo Cáo
+![Báo cáo và xuất dữ liệu](screenshots/07-bao-cao.png)

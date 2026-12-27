@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using StudentSystemManager.DAL.Entities;
 
 namespace StudentSystemManager.DAL;
@@ -6,7 +7,7 @@ namespace StudentSystemManager.DAL;
 /// Tạo cơ sở dữ liệu (nếu chưa có) và nạp dữ liệu mẫu lần đầu:
 /// 4 khoa, 7 lớp, 25 sinh viên, 10 giáo viên,
 /// 10 môn học, 52 dòng điểm. Dữ liệu khớp với Database/QuanLySinhVien.sql.
-/// Chỉ nạp khi bảng còn trống nên chạy lại nhiều lần vẫn an toàn.
+/// Chỉ nạp khi cơ sở dữ liệu hoàn toàn trống (lần chạy đầu).
 /// </summary>
 public static class DbInitializer
 {
@@ -14,42 +15,30 @@ public static class DbInitializer
     {
         context.Database.EnsureCreated();
 
-        if (!context.Khoa.Any())
-        {
-            context.Khoa.AddRange(TaoDanhSachKhoa());
-            context.SaveChanges();
-        }
+        // Chi nap du lieu mau khi CSDL hoan toan trong (lan chay dau).
+        // Tranh nap lai du lieu mau sau khi nguoi dung da xoa, va tranh
+        // seed tung bang rieng le gay loi khoa ngoai khi du lieu dang do.
+        var coDuLieu = context.Khoa.Any() || context.Lop.Any() ||
+            context.GiaoVien.Any() || context.MonHoc.Any() ||
+            context.SinhVien.Any() || context.Diem.Any();
+        if (coDuLieu)
+            return;
 
-        if (!context.Lop.Any())
-        {
-            context.Lop.AddRange(TaoDanhSachLop());
-            context.SaveChanges();
-        }
-
-        if (!context.GiaoVien.Any())
-        {
-            context.GiaoVien.AddRange(TaoDanhSachGiaoVien());
-            context.SaveChanges();
-        }
-
-        if (!context.MonHoc.Any())
-        {
-            context.MonHoc.AddRange(TaoDanhSachMonHoc());
-            context.SaveChanges();
-        }
-
-        if (!context.SinhVien.Any())
-        {
-            context.SinhVien.AddRange(TaoDanhSachSinhVien());
-            context.SaveChanges();
-        }
-
-        if (!context.Diem.Any())
-        {
-            context.Diem.AddRange(TaoDanhSachDiem());
-            context.SaveChanges();
-        }
-
+        using var giaoDich = context.Database.IsRelational()
+            ? context.Database.BeginTransaction() : null;
+        context.Khoa.AddRange(TaoDanhSachKhoa());
+        context.SaveChanges();
+        context.Lop.AddRange(TaoDanhSachLop());
+        context.SaveChanges();
+        context.GiaoVien.AddRange(TaoDanhSachGiaoVien());
+        context.SaveChanges();
+        context.MonHoc.AddRange(TaoDanhSachMonHoc());
+        context.SaveChanges();
+        context.SinhVien.AddRange(TaoDanhSachSinhVien());
+        context.SaveChanges();
+        context.Diem.AddRange(TaoDanhSachDiem());
+        context.SaveChanges();
+        giaoDich?.Commit();
     }
 
     public static List<Khoa> TaoDanhSachKhoa() => new()

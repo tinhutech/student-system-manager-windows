@@ -95,6 +95,8 @@ public class FrmChinh : Form
         timKiem.DropDownItems.Add("Tìm giáo viên", null, (_, _) => MoGiaoVien());
         timKiem.DropDownItems.Add("Tìm lớp", null, (_, _) => MoLop());
         timKiem.DropDownItems.Add("Tìm môn học", null, (_, _) => MoMonHoc());
+        timKiem.DropDownItems.Add("Tìm khoa", null, (_, _) => MoKhoa());
+        timKiem.DropDownItems.Add("Tìm điểm", null, (_, _) => MoDiem());
 
         var thongTin = new ToolStripMenuItem("Thông tin phần mềm");
         thongTin.DropDownItems.Add("Giới thiệu", null, (_, _) => MessageBox.Show(
@@ -131,11 +133,11 @@ public class FrmChinh : Form
 
         var lblTen = new Label
         {
-            Text = "QUẢN LÝ\nSINH VIÊN",
-            Font = new Font("Segoe UI", 17F, FontStyle.Bold),
+            Text = "CHỨC NĂNG CHÍNH",
+            Font = new Font("Segoe UI", 11F, FontStyle.Bold),
             ForeColor = Color.White,
             Dock = DockStyle.Top,
-            Height = 64,
+            Height = 30,
         };
 
         var gachDo = new Panel
@@ -217,7 +219,7 @@ public class FrmChinh : Form
         {
             Dock = DockStyle.Top,
             Height = 86,
-            BackColor = Color.White,
+            BackColor = GiaoDien.Navy,
             Padding = new Padding(24, 14, 24, 10),
         };
 
@@ -225,22 +227,22 @@ public class FrmChinh : Form
         {
             Text = "STUDENT SYSTEM MANAGER",
             Font = new Font("Segoe UI", 21F, FontStyle.Bold),
-            ForeColor = GiaoDien.Navy,
+            ForeColor = Color.White,
             Dock = DockStyle.Top,
             Height = 36,
         };
 
         var lblPhu = new Label
         {
-            Text = "Quản lý sinh viên - giáo viên - lớp - khoa - môn học - điểm",
+            Text = "Phần mềm quản lý sinh viên — Windows Forms · SQL Server LocalDB",
             Font = new Font("Segoe UI", 10.5F),
-            ForeColor = GiaoDien.XamChu,
+            ForeColor = ColorTranslator.FromHtml("#C9D6EE"),
             Dock = DockStyle.Top,
             Height = 22,
         };
 
         _lblDongHo.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
-        _lblDongHo.ForeColor = GiaoDien.Navy;
+        _lblDongHo.ForeColor = Color.White;
         _lblDongHo.Dock = DockStyle.Right;
         _lblDongHo.Width = 300;
         _lblDongHo.TextAlign = ContentAlignment.MiddleRight;
@@ -274,9 +276,9 @@ public class FrmChinh : Form
             hang.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20F));
 
         hang.Controls.Add(TaoTheThongKe("Tổng sinh viên", _lblTongSinhVien), 0, 0);
-        hang.Controls.Add(TaoTheThongKe("Tổng giáo viên", _lblTongGiaoVien), 1, 0);
-        hang.Controls.Add(TaoTheThongKe("Tổng lớp", _lblTongLop), 2, 0);
-        hang.Controls.Add(TaoTheThongKe("Tổng khoa", _lblTongKhoa), 3, 0);
+        hang.Controls.Add(TaoTheThongKe("Tổng lớp", _lblTongLop), 1, 0);
+        hang.Controls.Add(TaoTheThongKe("Tổng khoa", _lblTongKhoa), 2, 0);
+        hang.Controls.Add(TaoTheThongKe("Tổng giáo viên", _lblTongGiaoVien), 3, 0);
         hang.Controls.Add(TaoTheThongKe("Tổng môn học", _lblTongMonHoc), 4, 0);
         return hang;
     }
@@ -456,6 +458,8 @@ public class FrmChinh : Form
             case "Giáo Viên": MoGiaoVien(ketQua.Ma); break;
             case "Lớp": MoLop(ketQua.Ma); break;
             case "Môn Học": MoMonHoc(ketQua.Ma); break;
+            case "Khoa": MoKhoa(ketQua.Ma); break;
+            case "Điểm": MoDiem(ketQua.Ma); break;
         }
     }
 

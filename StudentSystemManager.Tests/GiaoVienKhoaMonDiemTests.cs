@@ -265,6 +265,26 @@ public class GiaoVienKhoaMonDiemTests
     }
 
     [Fact]
+    public void ThemDiem_KemIdDongDangChon_VanThanhCong()
+    {
+        using var context = TestDb.TaoContext();
+        var service = new DiemService(context);
+
+        // Form gui kem Id cua dong dang chon tren luoi; Them phai bo qua Id nay.
+        service.Them(new Diem
+        {
+            Id = 1,
+            MaSinhVien = "2310100001",
+            MaMonHoc = "MH001",
+            HocKy = 1,
+            DiemQuaTrinh = 8m,
+            DiemCuoiKy = 8m,
+        });
+
+        Assert.Equal(53, service.Dem());
+    }
+
+    [Fact]
     public void ThemDiem_TrungBoBa_BaoLoi()
     {
         using var context = TestDb.TaoContext();

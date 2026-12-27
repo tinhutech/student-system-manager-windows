@@ -150,7 +150,8 @@ public class ReportTests : IDisposable
         var duongDanPdf = DuongDan("ThongKeXepLoai.pdf");
         var ketQuaPdf = report.XuatThongKeXepLoaiPdf(duongDanPdf, danhSach);
         KiemTraPdf(duongDanPdf);
-        Assert.Equal(52, ketQuaPdf.SoDong);
+        Assert.Equal(5, // 5 dong xep loai
+             ketQuaPdf.SoDong);
 
         var duongDanExcel = DuongDan("ThongKeXepLoai.xlsx");
         report.XuatThongKeXepLoaiExcel(duongDanExcel, danhSach);

@@ -39,7 +39,7 @@ internal static class Program
                 "và sửa chuỗi kết nối \"QuanLySinhVien\" cho đúng tên máy chủ của bạn.\n" +
                 "3. Mở lại chương trình, cơ sở dữ liệu QuanLySinhVien và dữ liệu mẫu " +
                 "sẽ được tạo tự động.\n\n" +
-                $"Chi tiết lỗi: {ex.Message}",
+                "Chi tiết lỗi: " + (ex.InnerException?.Message ?? ex.Message),
                 "Lỗi kết nối cơ sở dữ liệu",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Error);
@@ -65,8 +65,12 @@ internal static class Program
             var chuoi = cauHinh.GetConnectionString("QuanLySinhVien");
             return string.IsNullOrWhiteSpace(chuoi) ? macDinh : chuoi;
         }
-        catch
+        catch (Exception ex)
         {
+            MessageBox.Show(
+                "File appsettings.json bị lỗi nên chương trình dùng chuỗi kết nối mặc định.\n\n" +
+                $"Chi tiết lỗi: {ex.Message}",
+                "Lỗi file cấu hình", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return macDinh;
         }
     }

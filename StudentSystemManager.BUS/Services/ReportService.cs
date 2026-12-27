@@ -128,7 +128,7 @@ public class ReportService
         }).ToList();
 
         TaoPdf(duongDan, tieuDe, cot, doRong, hang, ngang: false);
-        return new KetQuaBaoCao(duongDan, danhSach.Sum(t => t.SoLuong));
+        return new KetQuaBaoCao(duongDan, danhSach.Count);
     }
 
     private static void TaoPdf(string duongDan, string tieuDe, string[] cot,
@@ -341,7 +341,7 @@ public class ReportService
             }
         }, danhSach.Count);
 
-        return new KetQuaBaoCao(duongDan, danhSach.Sum(t => t.SoLuong));
+        return new KetQuaBaoCao(duongDan, danhSach.Count);
     }
 
     private static void TaoExcel(string duongDan, string tenSheet, string tieuDe,

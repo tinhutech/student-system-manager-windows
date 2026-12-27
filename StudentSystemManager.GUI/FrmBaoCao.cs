@@ -59,8 +59,10 @@ public class FrmBaoCao : Form
         _cboLoaiBaoCao.Items.AddRange(LoaiBaoCao);
         _cboLoaiBaoCao.SelectedIndex = 0;
         _cboLoaiBaoCao.SelectedIndexChanged += (_, _) => CapNhatBoLoc();
+        foreach (var hopLoc in new[] { _cboLop, _cboKhoa, _cboMonHoc, _cboHocKy })
+            hopLoc.SelectedIndexChanged += (_, _) => _daXemTruoc = false;
 
-        for (var hk = 1; hk <= 8; hk++)
+        for (var hk = 1; hk <= 12; hk++)
             _cboHocKy.Items.Add(new MucChon(hk.ToString(), $"Học kỳ {hk}"));
         _cboHocKy.SelectedIndex = 0;
 
@@ -201,12 +203,21 @@ public class FrmBaoCao : Form
         _daXemTruoc = false;
     }
 
-    private void XemTruoc()
+    private bool XemTruoc()
     {
         try
         {
-            using var context = _taoContext();
             var loai = _cboLoaiBaoCao.SelectedIndex;
+            var thieuDieuKien =
+                (loai is 1 or 5 && string.IsNullOrEmpty(GiaoDien.LayMaChon(_cboLop))) ||
+                (loai == 4 && string.IsNullOrEmpty(GiaoDien.LayMaChon(_cboKhoa))) ||
+                (loai == 6 && string.IsNullOrEmpty(GiaoDien.LayMaChon(_cboMonHoc)));
+            if (thieuDieuKien)
+            {
+                GiaoDien.BaoLoi("Chưa có dữ liệu để chọn điều kiện lọc cho báo cáo này.");
+                return false;
+            }
+            using var context = _taoContext();
             _luoi.Columns.Clear();
             _luoi.DataSource = null;
 
@@ -292,10 +303,13 @@ public class FrmBaoCao : Form
             }
 
             _daXemTruoc = true;
+            return true;
         }
         catch (Exception ex)
         {
+            _daXemTruoc = false;
             GiaoDien.BaoLoi($"Không xem trước được báo cáo: {ex.Message}");
+            return false;
         }
     }
 
@@ -355,8 +369,8 @@ public class FrmBaoCao : Form
 
     private void XuatFile(bool pdf)
     {
-        if (!_daXemTruoc)
-            XemTruoc();
+        if (!_daXemTruoc && !XemTruoc())
+            return;
 
         var duoiFile = pdf ? "pdf" : "xlsx";
         var tenGoiY = _cboLoaiBaoCao.SelectedIndex switch
