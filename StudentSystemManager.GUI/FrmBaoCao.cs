@@ -83,48 +83,49 @@ public class FrmBaoCao : Form
         var boCuc = new TableLayoutPanel
         {
             Dock = DockStyle.Fill,
-            Padding = new Padding(24, 4, 24, 20),
+            Padding = new Padding(18, 2, 18, 10),
             ColumnCount = 1,
             RowCount = 4,
             BackColor = GiaoDien.Nen,
         };
-        boCuc.RowStyles.Add(new RowStyle(SizeType.Absolute, 46F));
-        boCuc.RowStyles.Add(new RowStyle(SizeType.Absolute, 118F));
+        boCuc.RowStyles.Add(new RowStyle(SizeType.Absolute, 38F));
+        boCuc.RowStyles.Add(new RowStyle(SizeType.Absolute, 84F));
         boCuc.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-        boCuc.RowStyles.Add(new RowStyle(SizeType.Absolute, 52F));
+        boCuc.RowStyles.Add(new RowStyle(SizeType.Absolute, 46F));
 
         boCuc.Controls.Add(GiaoDien.TaoTieuDeForm("Báo cáo"), 0, 0);
         boCuc.Controls.Add(TaoVungChon(), 0, 1);
 
         var theLuoi = GiaoDien.TaoThe(6);
         theLuoi.Dock = DockStyle.Fill;
+        theLuoi.Margin = new Padding(0, 0, 0, 8);
         theLuoi.Controls.Add(_luoi);
         boCuc.Controls.Add(theLuoi, 0, 2);
 
+        // Hàng dưới: tổng số bên trái, hai nút xuất cố định bên phải, luôn nhìn thấy.
         var hangDuoi = new TableLayoutPanel
         {
             Dock = DockStyle.Fill,
-            ColumnCount = 2,
+            ColumnCount = 3,
             RowCount = 1,
+            Margin = new Padding(0),
         };
         hangDuoi.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-        hangDuoi.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+        hangDuoi.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 142F));
+        hangDuoi.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 142F));
 
-        var hangNut = new FlowLayoutPanel
-        {
-            Dock = DockStyle.Fill,
-            FlowDirection = FlowDirection.RightToLeft,
-            Padding = new Padding(0, 6, 0, 0),
-        };
-        var btnExcel = GiaoDien.TaoNutChinh("Xuất Excel", 130);
-        var btnPdf = GiaoDien.TaoNutChinh("Xuất PDF", 130);
+        var btnPdf = GiaoDien.TaoNutChinh("Xuất PDF", 132);
+        btnPdf.Dock = DockStyle.Fill;
+        btnPdf.Margin = new Padding(0, 4, 10, 4);
         btnPdf.Click += (_, _) => XuatFile(pdf: true);
+        var btnExcel = GiaoDien.TaoNutChinh("Xuất Excel", 132);
+        btnExcel.Dock = DockStyle.Fill;
+        btnExcel.Margin = new Padding(0, 4, 0, 4);
         btnExcel.Click += (_, _) => XuatFile(pdf: false);
-        hangNut.Controls.Add(btnExcel);
-        hangNut.Controls.Add(btnPdf);
 
         hangDuoi.Controls.Add(_lblTong, 0, 0);
-        hangDuoi.Controls.Add(hangNut, 1, 0);
+        hangDuoi.Controls.Add(btnPdf, 1, 0);
+        hangDuoi.Controls.Add(btnExcel, 2, 0);
         boCuc.Controls.Add(hangDuoi, 0, 3);
 
         return boCuc;
@@ -132,36 +133,42 @@ public class FrmBaoCao : Form
 
     private Panel TaoVungChon()
     {
-        var the = GiaoDien.TaoThe(14);
+        var the = GiaoDien.TaoThe(12);
         the.Dock = DockStyle.Fill;
-        the.Margin = new Padding(0, 0, 0, 12);
+        the.Margin = new Padding(0, 0, 0, 8);
 
+        // Loại báo cáo rộng nhất để không cắt chữ, rồi điều kiện lọc, rồi nút Xem trước.
         var luoiTruong = new TableLayoutPanel
         {
             Dock = DockStyle.Fill,
-            ColumnCount = 4,
+            ColumnCount = 3,
             RowCount = 1,
+            Margin = new Padding(0),
         };
-        for (var i = 0; i < 4; i++)
-            luoiTruong.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
+        luoiTruong.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 44F));
+        luoiTruong.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 34F));
+        luoiTruong.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 22F));
 
-        var btnXemTruoc = GiaoDien.TaoNutPhu("Xem trước", 130);
+        var btnXemTruoc = GiaoDien.TaoNutPhu("Xem trước", 132);
         btnXemTruoc.Dock = DockStyle.Bottom;
+        btnXemTruoc.Height = 32;
+        btnXemTruoc.Margin = new Padding(0, 0, 0, 8);
         btnXemTruoc.Click += (_, _) => XemTruoc();
 
         luoiTruong.Controls.Add(GiaoDien.TaoTruong("Loại báo cáo", _cboLoaiBaoCao), 0, 0);
         // Cột thứ hai chứa bộ lọc thay đổi theo loại báo cáo (xếp chồng 4 hộp chọn).
-        var panelLoc = new Panel { Dock = DockStyle.Fill, Margin = new Padding(0, 0, 12, 6) };
+        var panelLoc = new Panel { Dock = DockStyle.Fill, Margin = new Padding(0, 0, 12, 2) };
         foreach (var hop in new[] { _cboLop, _cboKhoa, _cboMonHoc, _cboHocKy })
         {
-            hop.Dock = DockStyle.Fill;
+            hop.Dock = DockStyle.Top;
+            hop.Height = 26;
             panelLoc.Controls.Add(hop);
         }
         var lblLoc = GiaoDien.TaoNhan("Điều kiện lọc");
         lblLoc.Dock = DockStyle.Top;
-        lblLoc.Height = 24;
+        lblLoc.Height = 18;
         lblLoc.Margin = new Padding(0);
-        var panelLocCoNhan = new Panel { Dock = DockStyle.Fill };
+        var panelLocCoNhan = new Panel { Dock = DockStyle.Fill, Margin = new Padding(0) };
         panelLocCoNhan.Controls.Add(panelLoc);
         panelLocCoNhan.Controls.Add(lblLoc);
         luoiTruong.Controls.Add(panelLocCoNhan, 1, 0);

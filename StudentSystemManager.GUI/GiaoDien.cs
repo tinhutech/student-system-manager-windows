@@ -13,7 +13,7 @@ public static class GiaoDien
 
     public static readonly Font FontThuong = new("Segoe UI", 10F);
     public static readonly Font FontDam = new("Segoe UI", 10F, FontStyle.Bold);
-    public static readonly Font FontTieuDe = new("Segoe UI", 15F, FontStyle.Bold);
+    public static readonly Font FontTieuDe = new("Segoe UI", 14F, FontStyle.Bold);
 
     /// <summary>Nút chính nền navy chữ trắng.</summary>
     public static Button TaoNutChinh(string text, int rong = 118)
@@ -51,7 +51,7 @@ public static class GiaoDien
     {
         Text = text,
         Width = rong,
-        Height = 38,
+        Height = 34,
         Font = FontDam,
         FlatStyle = FlatStyle.Flat,
         Cursor = Cursors.Hand,
@@ -73,8 +73,10 @@ public static class GiaoDien
         luoi.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
         luoi.MultiSelect = false;
         luoi.AutoGenerateColumns = false;
-        luoi.ColumnHeadersHeight = 40;
-        luoi.RowTemplate.Height = 32;
+        luoi.ColumnHeadersHeight = 34;
+        luoi.RowTemplate.Height = 28;
+        luoi.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+        luoi.ScrollBars = ScrollBars.Both;
         luoi.EnableHeadersVisualStyles = false;
 
         luoi.ColumnHeadersDefaultCellStyle.BackColor = Navy;
@@ -102,6 +104,7 @@ public static class GiaoDien
             DataPropertyName = truong,
             HeaderText = tieuDe,
             Width = rong,
+            MinimumWidth = 50,
             SortMode = DataGridViewColumnSortMode.NotSortable,
         };
         cot.DefaultCellStyle.Alignment = canLe;
@@ -172,15 +175,15 @@ public static class GiaoDien
         var panel = new Panel
         {
             Dock = DockStyle.Fill,
-            Margin = new Padding(0, 0, 12, 6),
-            Height = 58,
+            Margin = new Padding(0, 0, 12, 2),
+            Height = 46,
         };
         var lbl = TaoNhan(nhan);
         lbl.Dock = DockStyle.Top;
-        lbl.Height = 24;
+        lbl.Height = 18;
         lbl.Margin = new Padding(0);
         oNhap.Dock = DockStyle.Top;
-        oNhap.Height = 30;
+        oNhap.Height = 26;
         panel.Controls.Add(oNhap);
         panel.Controls.Add(lbl);
         return panel;
@@ -199,7 +202,7 @@ public static class GiaoDien
         luoi.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
         luoi.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
         for (var i = 0; i < soHang; i++)
-            luoi.RowStyles.Add(new RowStyle(SizeType.Absolute, 64F));
+            luoi.RowStyles.Add(new RowStyle(SizeType.Absolute, 50F));
         return luoi;
     }
 
@@ -211,7 +214,7 @@ public static class GiaoDien
         {
             Dock = DockStyle.Top,
             AutoSize = true,
-            Padding = new Padding(0, 10, 0, 0),
+            Padding = new Padding(0, 6, 0, 0),
             WrapContents = true,
         };
         var btnThem = TaoNutChinh("Thêm", 104);
@@ -266,13 +269,13 @@ public static class GiaoDien
         var boCuc = new TableLayoutPanel
         {
             Dock = DockStyle.Fill,
-            Padding = new Padding(24, 4, 24, 20),
+            Padding = new Padding(18, 2, 18, 10),
             ColumnCount = 1,
             RowCount = 3,
             BackColor = Nen,
         };
+        boCuc.RowStyles.Add(new RowStyle(SizeType.Absolute, 38F));
         boCuc.RowStyles.Add(new RowStyle(SizeType.Absolute, 46F));
-        boCuc.RowStyles.Add(new RowStyle(SizeType.Absolute, 62F));
         boCuc.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
 
         var vungChinh = new TableLayoutPanel
@@ -287,13 +290,13 @@ public static class GiaoDien
 
         var theLuoi = TaoThe(6);
         theLuoi.Dock = DockStyle.Fill;
-        theLuoi.Margin = new Padding(0, 0, 12, 12);
+        theLuoi.Margin = new Padding(0, 0, 0, 8);
         theLuoi.Controls.Add(luoi);
 
-        var theNhap = TaoThe(16);
+        var theNhap = TaoThe(12);
         theNhap.Dock = DockStyle.Top;
         theNhap.AutoSize = true;
-        theNhap.Margin = new Padding(0, 0, 12, 12);
+        theNhap.Margin = new Padding(0, 0, 0, 8);
         theNhap.Controls.Add(formNhap);
 
         vungChinh.Controls.Add(theNhap, 0, 0);
@@ -312,12 +315,13 @@ public static class GiaoDien
         var thanh = new FlowLayoutPanel
         {
             Dock = DockStyle.Fill,
-            Padding = new Padding(0, 8, 0, 8),
+            Padding = new Padding(0, 4, 0, 4),
             WrapContents = true,
         };
 
-        oTuKhoa.Width = 260;
-        oTuKhoa.Height = 34;
+        // Nhiều hộp lọc (tab Điểm) thì thu hẹp để vừa một hàng ở 1024x768.
+        oTuKhoa.Width = boLoc.Length >= 3 ? 180 : 240;
+        oTuKhoa.Height = 32;
         oTuKhoa.Font = FontThuong;
         oTuKhoa.PlaceholderText = goiY;
         oTuKhoa.Margin = new Padding(0, 0, 10, 0);
@@ -330,16 +334,16 @@ public static class GiaoDien
             }
         };
 
-        var btnTim = TaoNutChinh("Tìm kiếm", 118);
-        btnTim.Height = 34;
+        var btnTim = TaoNutChinh("Tìm kiếm", boLoc.Length >= 3 ? 104 : 118);
+        btnTim.Height = 32;
         btnTim.Click += khiTim;
 
         thanh.Controls.Add(oTuKhoa);
         thanh.Controls.Add(btnTim);
         foreach (var loc in boLoc)
         {
-            loc.Width = 200;
-            loc.Height = 34;
+            loc.Width = boLoc.Length >= 3 ? 145 : 180;
+            loc.Height = 32;
             loc.Margin = new Padding(0, 0, 10, 0);
             thanh.Controls.Add(loc);
         }

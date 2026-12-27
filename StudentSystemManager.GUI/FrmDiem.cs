@@ -31,14 +31,14 @@ public class FrmDiem : Form
         Font = new Font("Segoe UI", 11F, FontStyle.Bold),
         ForeColor = GiaoDien.Navy,
         Dock = DockStyle.Top,
-        Height = 30,
+        Height = 24,
     };
     private readonly Label _lblTong = new()
     {
         Font = GiaoDien.FontDam,
         ForeColor = GiaoDien.Navy,
         Dock = DockStyle.Top,
-        Height = 26,
+        Height = 22,
     };
 
     private int? _idDangChon;
@@ -115,7 +115,7 @@ public class FrmDiem : Form
     {
         var panel = new Panel { Dock = DockStyle.Top, AutoSize = true };
 
-        var luoiTruong = GiaoDien.TaoLuoiTruong(4);
+        var luoiTruong = GiaoDien.TaoLuoiTruong(3);
         luoiTruong.Controls.Add(GiaoDien.TaoTruong("Sinh viên", _cboSinhVien), 0, 0);
         luoiTruong.Controls.Add(GiaoDien.TaoTruong("Môn học", _cboMonHoc), 1, 0);
         luoiTruong.Controls.Add(GiaoDien.TaoTruong("Học kỳ", _numHocKy), 0, 1);
@@ -132,7 +132,7 @@ public class FrmDiem : Form
             Font = new Font("Segoe UI", 9.5F, FontStyle.Italic),
             ForeColor = GiaoDien.XamChu,
             Dock = DockStyle.Top,
-            Height = 26,
+            Height = 22,
             Padding = new Padding(0, 8, 0, 0),
         };
 

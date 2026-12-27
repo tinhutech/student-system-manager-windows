@@ -57,6 +57,40 @@ jobs:
         shell: pwsh
         run: |
           tzutil /s "SE Asia Standard Time"
+          # Thu dat do phan giai 1920x1080; runner khong cho thi giu nguyen va van chup.
+          Add-Type @"
+          using System;
+          using System.Runtime.InteropServices;
+          public class DisplayMode {
+            [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Ansi)]
+            public struct DEVMODE {
+              [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)] public string dmDeviceName;
+              public short dmSpecVersion, dmDriverVersion, dmSize, dmDriverExtra;
+              public int dmFields, dmPositionX, dmPositionY, dmDisplayOrientation, dmDisplayFixedOutput;
+              public short dmColor, dmDuplex, dmYResolution, dmTTOption, dmCollate;
+              [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)] public string dmFormName;
+              public short dmLogPixels;
+              public int dmBitsPerPel, dmPelsWidth, dmPelsHeight, dmDisplayFlags, dmDisplayFrequency;
+              public int dmICMMethod, dmICMIntent, dmMediaType, dmDitherType, dmReserved1, dmReserved2;
+              public int dmPanningWidth, dmPanningHeight;
+            }
+            [DllImport("user32.dll", CharSet = CharSet.Ansi)]
+            public static extern int EnumDisplaySettings(string device, int mode, ref DEVMODE devMode);
+            [DllImport("user32.dll", CharSet = CharSet.Ansi)]
+            public static extern int ChangeDisplaySettings(ref DEVMODE devMode, int flags);
+          }
+          "@
+          try {
+            $dm = New-Object DisplayMode+DEVMODE
+            $dm.dmSize = [System.Runtime.InteropServices.Marshal]::SizeOf($dm)
+            if ([DisplayMode]::EnumDisplaySettings($null, -1, [ref]$dm) -ne 0) {
+              $dm.dmPelsWidth = 1920; $dm.dmPelsHeight = 1080
+              $dm.dmFields = 0x80000 -bor 0x100000
+              $kq = [DisplayMode]::ChangeDisplaySettings([ref]$dm, 0)
+              Write-Host "ChangeDisplaySettings 1920x1080 -> $kq (0 = thanh cong)"
+            }
+          } catch { Write-Host "Khong doi duoc do phan giai: $_" }
+          Start-Sleep -Seconds 3
           sqllocaldb create MSSQLLocalDB
           sqllocaldb start MSSQLLocalDB
           sqllocaldb info MSSQLLocalDB
@@ -79,6 +113,8 @@ jobs:
           $proc.Refresh()
           $h = $proc.MainWindowHandle
           Write-Host "MainWindowHandle=$h Title=$($proc.MainWindowTitle)"
+          $b0 = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          Write-Host "Desktop: $($b0.Width)x$($b0.Height)"
           [Win32]::ShowWindow($h, 3) | Out-Null
           [Win32]::SetForegroundWindow($h) | Out-Null
           Start-Sleep -Seconds 2

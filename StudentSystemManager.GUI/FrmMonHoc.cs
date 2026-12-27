@@ -26,7 +26,7 @@ public class FrmMonHoc : Form
         Font = GiaoDien.FontDam,
         ForeColor = GiaoDien.Navy,
         Dock = DockStyle.Top,
-        Height = 26,
+        Height = 22,
     };
 
     private bool _dangTai;
@@ -100,7 +100,7 @@ public class FrmMonHoc : Form
             Font = new Font("Segoe UI", 9.5F, FontStyle.Italic),
             ForeColor = GiaoDien.XamChu,
             Dock = DockStyle.Top,
-            Height = 44,
+            Height = 30,
             Padding = new Padding(0, 12, 0, 0),
         };
 

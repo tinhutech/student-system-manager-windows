@@ -35,7 +35,7 @@ public class FrmGiaoVien : Form
         Font = GiaoDien.FontDam,
         ForeColor = GiaoDien.Navy,
         Dock = DockStyle.Top,
-        Height = 26,
+        Height = 22,
     };
 
     private bool _dangTai;

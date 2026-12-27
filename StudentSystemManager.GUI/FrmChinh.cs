@@ -32,7 +32,7 @@ public class FrmChinh : Form
         Font = GiaoDien.FontThuong;
         BackColor = GiaoDien.Nen;
         ClientSize = new Size(1280, 800);
-        MinimumSize = new Size(1100, 700);
+        MinimumSize = new Size(980, 640);
         StartPosition = FormStartPosition.CenterScreen;
 
         Controls.Add(TaoVungChinh());
@@ -126,9 +126,9 @@ public class FrmChinh : Form
         var thanhBen = new Panel
         {
             Dock = DockStyle.Left,
-            Width = 224,
+            Width = 196,
             BackColor = GiaoDien.Navy,
-            Padding = new Padding(14, 18, 14, 14),
+            Padding = new Padding(12, 14, 12, 12),
         };
 
         var lblTen = new Label
@@ -176,8 +176,8 @@ public class FrmChinh : Form
         {
             Text = "   " + text,
             Dock = DockStyle.Top,
-            Height = 48,
-            Font = new Font("Segoe UI", 11.5F, FontStyle.Bold),
+            Height = 42,
+            Font = new Font("Segoe UI", 11F, FontStyle.Bold),
             FlatStyle = FlatStyle.Flat,
             TextAlign = ContentAlignment.MiddleLeft,
             Cursor = Cursors.Hand,
@@ -218,18 +218,18 @@ public class FrmChinh : Form
         var banner = new Panel
         {
             Dock = DockStyle.Top,
-            Height = 86,
+            Height = 64,
             BackColor = GiaoDien.Navy,
-            Padding = new Padding(24, 14, 24, 10),
+            Padding = new Padding(18, 8, 18, 6),
         };
 
         var lblTieuDe = new Label
         {
             Text = "STUDENT SYSTEM MANAGER",
-            Font = new Font("Segoe UI", 21F, FontStyle.Bold),
+            Font = new Font("Segoe UI", 18F, FontStyle.Bold),
             ForeColor = Color.White,
             Dock = DockStyle.Top,
-            Height = 36,
+            Height = 30,
         };
 
         var lblPhu = new Label
@@ -238,7 +238,7 @@ public class FrmChinh : Form
             Font = new Font("Segoe UI", 10.5F),
             ForeColor = ColorTranslator.FromHtml("#C9D6EE"),
             Dock = DockStyle.Top,
-            Height = 22,
+            Height = 20,
         };
 
         _lblDongHo.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
@@ -266,32 +266,32 @@ public class FrmChinh : Form
         var hang = new TableLayoutPanel
         {
             Dock = DockStyle.Top,
-            Height = 118,
+            Height = 84,
             ColumnCount = 5,
             RowCount = 1,
-            Padding = new Padding(24, 16, 12, 4),
+            Padding = new Padding(18, 10, 6, 2),
             BackColor = GiaoDien.Nen,
         };
         for (var i = 0; i < 5; i++)
             hang.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20F));
 
-        hang.Controls.Add(TaoTheThongKe("Tổng sinh viên", _lblTongSinhVien), 0, 0);
-        hang.Controls.Add(TaoTheThongKe("Tổng lớp", _lblTongLop), 1, 0);
-        hang.Controls.Add(TaoTheThongKe("Tổng khoa", _lblTongKhoa), 2, 0);
-        hang.Controls.Add(TaoTheThongKe("Tổng giáo viên", _lblTongGiaoVien), 3, 0);
-        hang.Controls.Add(TaoTheThongKe("Tổng môn học", _lblTongMonHoc), 4, 0);
+        hang.Controls.Add(TaoTheThongKe("Sinh viên", _lblTongSinhVien), 0, 0);
+        hang.Controls.Add(TaoTheThongKe("Lớp", _lblTongLop), 1, 0);
+        hang.Controls.Add(TaoTheThongKe("Khoa", _lblTongKhoa), 2, 0);
+        hang.Controls.Add(TaoTheThongKe("Giáo viên", _lblTongGiaoVien), 3, 0);
+        hang.Controls.Add(TaoTheThongKe("Môn học", _lblTongMonHoc), 4, 0);
         return hang;
     }
 
     private static Panel TaoTheThongKe(string nhan, Label lblSoLieu)
     {
-        var the = GiaoDien.TaoThe(14);
+        var the = GiaoDien.TaoThe(10);
         the.Dock = DockStyle.Fill;
 
         var lblNhan = new Label
         {
             Text = nhan.ToUpperInvariant(),
-            Font = new Font("Segoe UI", 9.5F, FontStyle.Bold),
+            Font = new Font("Segoe UI", 9F, FontStyle.Bold),
             ForeColor = GiaoDien.XamChu,
             Dock = DockStyle.Top,
             Height = 20,
@@ -316,7 +316,7 @@ public class FrmChinh : Form
     private static Label TaoSoLieu() => new()
     {
         Text = "0",
-        Font = new Font("Segoe UI", 26F, FontStyle.Bold),
+        Font = new Font("Segoe UI", 22F, FontStyle.Bold),
         ForeColor = GiaoDien.Navy,
     };
 
@@ -377,6 +377,7 @@ public class FrmChinh : Form
 
         _vungNoiDung.Controls.Clear();
         _vungNoiDung.Controls.Add(panel);
+        Text = "Student System Manager - Trang chủ";
         _lblTrangThai.Text = "Trang chủ";
     }
 
@@ -414,6 +415,7 @@ public class FrmChinh : Form
         _vungNoiDung.Controls.Clear();
         _vungNoiDung.Controls.Add(formCon);
         formCon.Show();
+        Text = $"Student System Manager - {tenMuc}";
         _lblTrangThai.Text = $"Đang mở: {tenMuc}";
     }
 
