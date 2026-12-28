@@ -4,11 +4,6 @@
 
 Đồ án môn **Lập trình trên môi trường Windows**.
 
-- Giảng viên hướng dẫn: THS. Võ Phạm Thành Luân
-- Sinh viên thực hiện: Nguyễn Trọng Tín
-- Mã số sinh viên: 2410060337
-- Lớp: 24TXTHH1
-
 ## 2. Giới thiệu
 
 Phần mềm quản lý sinh viên được xây dựng để hỗ trợ lưu trữ và tra cứu thông tin
