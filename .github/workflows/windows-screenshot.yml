@@ -1,31 +1,14 @@
 name: windows-screenshot
 
+# Chay thu cong: build, mo phan mem tren Windows that, chup full man hinh
+# 6 tab + Bao Cao va quay video thao tac, tai len artifact ket-qua.
 on:
   workflow_dispatch:
-    inputs:
-      ten_sinh_vien:
-        description: "Ten sinh vien mau hien tren anh (de trong = du lieu mac dinh)"
-        required: false
-        default: ""
-      ma_sinh_vien:
-        description: "Ma so sinh vien mau hien tren anh"
-        required: false
-        default: ""
-      ma_lop:
-        description: "Ma lop mau hien tren anh"
-        required: false
-        default: ""
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/windows-screenshot.yml"
-      - "StudentSystemManager.GUI/**"
-      - "StudentSystemManager.BUS/**"
-      - "StudentSystemManager.DAL/**"
 
 jobs:
   screenshot:
     runs-on: windows-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
 
@@ -33,128 +16,21 @@ jobs:
         with:
           dotnet-version: "8.0.x"
 
-      - name: Va du lieu mau tam tren runner (neu co nhap)
-        if: ${{ inputs.ten_sinh_vien != '' }}
-        shell: pwsh
-        env:
-          TEN_SV: ${{ inputs.ten_sinh_vien }}
-          MA_SV: ${{ inputs.ma_sinh_vien }}
-          MA_LOP: ${{ inputs.ma_lop }}
-        run: |
-          $f = "StudentSystemManager.DAL/DbInitializer.cs"
-          $s = Get-Content $f -Raw -Encoding UTF8
-          $s = $s.Replace("Nguyễn Văn Mẫu", $env:TEN_SV)
-          if ($env:MA_SV) { $s = $s.Replace("2410100025", $env:MA_SV) }
-          if ($env:MA_LOP) {
-            $s = $s.Replace("24CNTT03", $env:MA_LOP)
-          }
-          Set-Content $f $s -Encoding UTF8
-
       - name: Build
         run: dotnet build StudentSystemManager.sln -c Release --nologo
 
-      - name: Khoi tao LocalDB va chup man hinh
+      - name: Chup anh va quay man hinh
         shell: pwsh
-        run: |
-          tzutil /s "SE Asia Standard Time"
-          # Thu dat do phan giai 1920x1080; runner khong cho thi giu nguyen va van chup.
-          Add-Type @"
-          using System;
-          using System.Runtime.InteropServices;
-          public class DisplayMode {
-            [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Ansi)]
-            public struct DEVMODE {
-              [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)] public string dmDeviceName;
-              public short dmSpecVersion, dmDriverVersion, dmSize, dmDriverExtra;
-              public int dmFields, dmPositionX, dmPositionY, dmDisplayOrientation, dmDisplayFixedOutput;
-              public short dmColor, dmDuplex, dmYResolution, dmTTOption, dmCollate;
-              [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)] public string dmFormName;
-              public short dmLogPixels;
-              public int dmBitsPerPel, dmPelsWidth, dmPelsHeight, dmDisplayFlags, dmDisplayFrequency;
-              public int dmICMMethod, dmICMIntent, dmMediaType, dmDitherType, dmReserved1, dmReserved2;
-              public int dmPanningWidth, dmPanningHeight;
-            }
-            [DllImport("user32.dll", CharSet = CharSet.Ansi)]
-            public static extern int EnumDisplaySettings(string device, int mode, ref DEVMODE devMode);
-            [DllImport("user32.dll", CharSet = CharSet.Ansi)]
-            public static extern int ChangeDisplaySettings(ref DEVMODE devMode, int flags);
-          }
-          "@
-          try {
-            $dm = New-Object DisplayMode+DEVMODE
-            $dm.dmSize = [System.Runtime.InteropServices.Marshal]::SizeOf($dm)
-            if ([DisplayMode]::EnumDisplaySettings($null, -1, [ref]$dm) -ne 0) {
-              $dm.dmPelsWidth = 1920; $dm.dmPelsHeight = 1080
-              $dm.dmFields = 0x80000 -bor 0x100000
-              $kq = [DisplayMode]::ChangeDisplaySettings([ref]$dm, 0)
-              Write-Host "ChangeDisplaySettings 1920x1080 -> $kq (0 = thanh cong)"
-            }
-          } catch { Write-Host "Khong doi duoc do phan giai: $_" }
-          Start-Sleep -Seconds 3
-          sqllocaldb create MSSQLLocalDB
-          sqllocaldb start MSSQLLocalDB
-          sqllocaldb info MSSQLLocalDB
-          New-Item -ItemType Directory -Force screenshots | Out-Null
-          $exe = "StudentSystemManager.GUI/bin/Release/net8.0-windows/StudentSystemManager.exe"
-          $proc = Start-Process $exe -PassThru
-          Start-Sleep -Seconds 20
-          Add-Type -AssemblyName System.Windows.Forms
-          Add-Type -AssemblyName System.Drawing
-          Add-Type @"
-          using System;
-          using System.Runtime.InteropServices;
-          public class Win32 {
-            [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
-            [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int n);
-            [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r);
-            public struct RECT { public int Left, Top, Right, Bottom; }
-          }
-          "@
-          $proc.Refresh()
-          $h = $proc.MainWindowHandle
-          Write-Host "MainWindowHandle=$h Title=$($proc.MainWindowTitle)"
-          $b0 = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
-          Write-Host "Desktop: $($b0.Width)x$($b0.Height)"
-          [Win32]::ShowWindow($h, 3) | Out-Null
-          [Win32]::SetForegroundWindow($h) | Out-Null
-          Start-Sleep -Seconds 2
-          function Chup($ten) {
-            $r = New-Object Win32+RECT
-            [Win32]::GetWindowRect($h, [ref]$r) | Out-Null
-            $w = $r.Right - $r.Left; $hh = $r.Bottom - $r.Top
-            $bmp = New-Object System.Drawing.Bitmap($w, $hh)
-            $g = [System.Drawing.Graphics]::FromImage($bmp)
-            $g.CopyFromScreen($r.Left, $r.Top, 0, 0, $bmp.Size)
-            $bmp.Save("screenshots/$ten.png", [System.Drawing.Imaging.ImageFormat]::Png)
-            $g.Dispose(); $bmp.Dispose()
-            Write-Host "Da chup $ten ${w}x${hh}"
-          }
-          function ChupDesktop($ten) {
-            $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
-            $bmp = New-Object System.Drawing.Bitmap($b.Width, $b.Height)
-            $g = [System.Drawing.Graphics]::FromImage($bmp)
-            $g.CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
-            $bmp.Save("screenshots/$ten.png", [System.Drawing.Imaging.ImageFormat]::Png)
-            $g.Dispose(); $bmp.Dispose()
-          }
-          $tabs = @(
-            @("{F1}","01-sinh-vien"), @("{F2}","02-giao-vien"), @("{F3}","03-lop"),
-            @("{F4}","04-khoa"), @("{F5}","05-mon-hoc"), @("{F6}","06-diem")
-          )
-          foreach ($t in $tabs) {
-            [System.Windows.Forms.SendKeys]::SendWait($t[0])
-            Start-Sleep -Seconds 3
-            ChupDesktop $t[1]
-          }
-          [System.Windows.Forms.SendKeys]::SendWait("^p")
-          Start-Sleep -Seconds 3
-          ChupDesktop "07-bao-cao"
-          Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue
-          Get-ChildItem screenshots
+        env:
+          STUDENT_SYSTEM_DEMO: "1"
+        run: >
+          .github/scripts/chup-quay-man-hinh.ps1
+          -MaSinhVienDemo "2410100025"
+          -TenSinhVienDemo "Nguyễn Văn Mẫu"
 
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: windows-screenshots
-          path: screenshots/
+          name: windows-screenshot-video
+          path: ket-qua/
           if-no-files-found: warn

@@ -1,4 +1,4 @@
-# Student System Manager — Quản lý sinh viên
+# Quản lý sinh viên (Windows Forms)
 
 Phần mềm Windows Forms (.NET 8, C#) quản lý **sinh viên, giáo viên, lớp, khoa,
 môn học và điểm**, dữ liệu lưu trên **SQL Server** qua Entity Framework Core 8.
@@ -76,7 +76,8 @@ Mặc định chương trình kết nối SQL Server Express LocalDB, cấu hìn
 
 Khi chạy lần đầu, chương trình tự tạo cơ sở dữ liệu và nạp dữ liệu mẫu
 (4 khoa, 7 lớp, 25 sinh viên, 10 giáo viên, 10 môn học, 52 dòng điểm)
-nếu các bảng còn trống. Toàn bộ dữ liệu mẫu — gồm ngày sinh, địa chỉ, số điện
+nếu các bảng còn trống.
+Người dùng demo hiển thị trên giao diện: Quản trị viên (quantrivien@hutech.edu.vn). Email giáo viên và khoa trong dữ liệu mẫu dùng đuôi @hutech.edu.vn. Toàn bộ dữ liệu mẫu — gồm ngày sinh, địa chỉ, số điện
 thoại, email — chỉ là dữ liệu minh họa cho việc học tập.
 
 ### Dùng SQL Server thật thay cho LocalDB
@@ -121,13 +122,14 @@ Database/
   QuanLySinhVien.sql                 Script tạo CSDL + dữ liệu mẫu
 StudentSystemManager.GUI/            Lớp giao diện (Windows Forms)
   Program.cs                         Khởi động, đọc appsettings.json, tạo CSDL
-  FrmChinh.cs                        Form chính: menu, thanh bên, thống kê
+  FrmChinh.cs                        Form chính: menu, danh sách chức năng, thống kê
+  ThongTinNguoiDung.cs               Tên và email người dùng hiển thị trên form chính
   FrmSinhVien.cs  FrmGiaoVien.cs     Các form quản lý từng chức năng
   FrmLop.cs       FrmKhoa.cs
   FrmMonHoc.cs    FrmDiem.cs
   FrmBaoCao.cs                       Xem trước, xuất PDF/Excel
   FrmTimKiemNhanh.cs                 Tìm nhanh toàn cục
-  GiaoDien.cs                        Màu sắc, định dạng dùng chung
+  GiaoDien.cs                        Định dạng giao diện dùng chung
   appsettings.json                   Chuỗi kết nối SQL Server
 StudentSystemManager.BUS/            Lớp nghiệp vụ
   Services/                          KhoaService, LopService, SinhVienService,

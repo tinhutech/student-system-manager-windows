@@ -1,69 +1,53 @@
+using StudentSystemManager.BUS;
+
 namespace StudentSystemManager.GUI;
 
-/// <summary>Bảng màu và hàm định dạng dùng chung cho toàn bộ giao diện.</summary>
+/// <summary>
+/// Định dạng dùng chung cho giao diện: nền xám nhạt, panel trắng viền mảnh,
+/// nút bấm và lưới dữ liệu theo kiểu Windows Forms thông thường.
+/// </summary>
 public static class GiaoDien
 {
-    public static readonly Color Navy = ColorTranslator.FromHtml("#0A2969");
-    public static readonly Color NavyNhat = ColorTranslator.FromHtml("#14397F");
-    public static readonly Color Do = ColorTranslator.FromHtml("#D71920");
-    public static readonly Color Nen = ColorTranslator.FromHtml("#F4F6FA");
-    public static readonly Color NenXenKe = ColorTranslator.FromHtml("#EDF1F8");
-    public static readonly Color XamChu = ColorTranslator.FromHtml("#5A6B84");
-    public static readonly Color DoNhat = ColorTranslator.FromHtml("#FDECEC");
+    public static readonly Color ChuChinh = Color.FromArgb(38, 38, 38);
+    public static readonly Color Nen = Color.FromArgb(240, 240, 240);
+    public static readonly Color NenThanhBen = Color.FromArgb(232, 237, 242);
+    public static readonly Color NenDangChon = Color.FromArgb(201, 220, 236);
+    public static readonly Color NenDiChuot = Color.FromArgb(214, 228, 240);
+    public static readonly Color NenTieuDeLuoi = Color.FromArgb(220, 230, 241);
+    public static readonly Color NenXenKe = Color.FromArgb(247, 247, 247);
+    public static readonly Color Vien = Color.FromArgb(191, 191, 191);
+    public static readonly Color XamChu = Color.FromArgb(89, 89, 89);
 
     public static readonly Font FontThuong = new("Segoe UI", 10F);
     public static readonly Font FontDam = new("Segoe UI", 10F, FontStyle.Bold);
-    public static readonly Font FontTieuDe = new("Segoe UI", 14F, FontStyle.Bold);
+    public static readonly Font FontTieuDe = new("Segoe UI", 13F, FontStyle.Bold);
 
-    /// <summary>Nút chính nền navy chữ trắng.</summary>
-    public static Button TaoNutChinh(string text, int rong = 118)
-    {
-        var nut = TaoNut(text, rong);
-        nut.BackColor = Navy;
-        nut.ForeColor = Color.White;
-        nut.FlatAppearance.MouseOverBackColor = NavyNhat;
-        return nut;
-    }
+    /// <summary>Nút bấm chuẩn Windows Forms, dùng cho mọi thao tác.</summary>
+    public static Button TaoNutChinh(string text, int rong = 110) => TaoNut(text, rong);
 
-    /// <summary>Nút phụ nền trắng viền xám.</summary>
-    public static Button TaoNutPhu(string text, int rong = 118)
-    {
-        var nut = TaoNut(text, rong);
-        nut.BackColor = Color.White;
-        nut.ForeColor = Navy;
-        nut.FlatAppearance.BorderColor = ColorTranslator.FromHtml("#C4CFE0");
-        nut.FlatAppearance.MouseOverBackColor = NenXenKe;
-        return nut;
-    }
-
-    /// <summary>Nút xóa nền đỏ nhạt, chữ đỏ.</summary>
-    public static Button TaoNutXoa(string text, int rong = 118)
-    {
-        var nut = TaoNut(text, rong);
-        nut.BackColor = DoNhat;
-        nut.ForeColor = Do;
-        nut.FlatAppearance.BorderColor = ColorTranslator.FromHtml("#F3C2C4");
-        nut.FlatAppearance.MouseOverBackColor = ColorTranslator.FromHtml("#FBDCDC");
-        return nut;
-    }
+    /// <summary>Nút bấm chuẩn Windows Forms.</summary>
+    public static Button TaoNutPhu(string text, int rong = 110) => TaoNut(text, rong);
 
     private static Button TaoNut(string text, int rong) => new()
     {
         Text = text,
         Width = rong,
-        Height = 34,
-        Font = FontDam,
-        FlatStyle = FlatStyle.Flat,
-        Cursor = Cursors.Hand,
-        Margin = new Padding(0, 0, 10, 0),
+        Height = 30,
+        Font = FontThuong,
+        FlatStyle = FlatStyle.Standard,
+        UseVisualStyleBackColor = true,
+        Margin = new Padding(0, 0, 8, 0),
     };
 
-    /// <summary>Định dạng lưới: header navy chữ trắng, dòng xen kẽ, chọn cả dòng.</summary>
+    /// <summary>
+    /// Định dạng lưới: tiêu đề cột xanh xám nhạt, dòng xen kẽ trắng/xám,
+    /// chọn cả dòng.
+    /// </summary>
     public static void DinhDangLuoi(DataGridView luoi)
     {
         luoi.Dock = DockStyle.Fill;
         luoi.BackgroundColor = Color.White;
-        luoi.BorderStyle = BorderStyle.None;
+        luoi.BorderStyle = BorderStyle.FixedSingle;
         luoi.Font = FontThuong;
         luoi.ReadOnly = true;
         luoi.AllowUserToAddRows = false;
@@ -73,25 +57,25 @@ public static class GiaoDien
         luoi.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
         luoi.MultiSelect = false;
         luoi.AutoGenerateColumns = false;
-        luoi.ColumnHeadersHeight = 34;
-        luoi.RowTemplate.Height = 28;
+        luoi.ColumnHeadersHeight = 30;
+        luoi.RowTemplate.Height = 26;
         luoi.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         luoi.ScrollBars = ScrollBars.Both;
         luoi.EnableHeadersVisualStyles = false;
 
-        luoi.ColumnHeadersDefaultCellStyle.BackColor = Navy;
-        luoi.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+        luoi.ColumnHeadersDefaultCellStyle.BackColor = NenTieuDeLuoi;
+        luoi.ColumnHeadersDefaultCellStyle.ForeColor = ChuChinh;
         luoi.ColumnHeadersDefaultCellStyle.Font = FontDam;
         luoi.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
         luoi.ColumnHeadersDefaultCellStyle.Padding = new Padding(6, 0, 6, 0);
 
         luoi.DefaultCellStyle.BackColor = Color.White;
-        luoi.DefaultCellStyle.ForeColor = ColorTranslator.FromHtml("#1C2B45");
-        luoi.DefaultCellStyle.SelectionBackColor = ColorTranslator.FromHtml("#D7E3F5");
-        luoi.DefaultCellStyle.SelectionForeColor = Navy;
+        luoi.DefaultCellStyle.ForeColor = ChuChinh;
+        luoi.DefaultCellStyle.SelectionBackColor = Color.FromArgb(204, 228, 247);
+        luoi.DefaultCellStyle.SelectionForeColor = ChuChinh;
         luoi.DefaultCellStyle.Padding = new Padding(6, 0, 6, 0);
         luoi.AlternatingRowsDefaultCellStyle.BackColor = NenXenKe;
-        luoi.GridColor = ColorTranslator.FromHtml("#DCE3EF");
+        luoi.GridColor = Color.FromArgb(212, 212, 212);
     }
 
     /// <summary>Thêm cột văn bản cho lưới.</summary>
@@ -117,10 +101,10 @@ public static class GiaoDien
     public static Label TaoNhan(string text) => new()
     {
         Text = text,
-        Font = FontDam,
-        ForeColor = Navy,
+        Font = FontThuong,
+        ForeColor = ChuChinh,
         AutoSize = true,
-        Margin = new Padding(0, 10, 0, 4),
+        Margin = new Padding(0, 8, 0, 3),
     };
 
     /// <summary>Ô nhập văn bản một dòng.</summary>
@@ -140,8 +124,8 @@ public static class GiaoDien
         Margin = new Padding(0, 0, 0, 2),
     };
 
-    /// <summary>Thẻ trắng chứa nội dung, có viền nhạt.</summary>
-    public static Panel TaoThe(int padding = 16) => new()
+    /// <summary>Panel trắng chứa nội dung, viền mảnh.</summary>
+    public static Panel TaoThe(int padding = 12) => new()
     {
         BackColor = Color.White,
         BorderStyle = BorderStyle.FixedSingle,
@@ -149,22 +133,69 @@ public static class GiaoDien
         Margin = new Padding(0, 0, 12, 12),
     };
 
-    public static void BaoLoi(string thongBao) =>
+    /// <summary>
+    /// Form chính đăng ký nhận thông báo để hiện lên thanh trạng thái
+    /// trong chế độ demo chụp/quay, thay cho hộp thoại chặn màn hình.
+    /// </summary>
+    public static event Action<string>? ThongBaoTrangThai;
+
+    private static void ThongBaoDemo(string thongBao)
+    {
+        // Một dòng ngắn trên thanh trạng thái và bản đầy đủ trong file log.
+        var dongDau = thongBao.Split('\n')[0].Trim();
+        ThongBaoTrangThai?.Invoke(dongDau);
+        CheDoDemo.GhiLog(thongBao.Replace(Environment.NewLine, " | "));
+    }
+
+    public static void BaoLoi(string thongBao)
+    {
+        if (CheDoDemo.Bat)
+        {
+            ThongBaoDemo(thongBao);
+            return;
+        }
         MessageBox.Show(thongBao, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+    }
 
-    public static void BaoThanhCong(string thongBao) =>
+    public static void BaoThanhCong(string thongBao)
+    {
+        if (CheDoDemo.Bat)
+        {
+            ThongBaoDemo(thongBao);
+            return;
+        }
         MessageBox.Show(thongBao, "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
+    }
 
-    public static bool HoiXacNhan(string thongBao) =>
-        MessageBox.Show(thongBao, "Xác nhận", MessageBoxButtons.YesNo,
+    /// <summary>Hộp thoại thông tin chung, ví dụ mục Giới thiệu trên menu.</summary>
+    public static void BaoThongTin(string thongBao, string tieuDe)
+    {
+        if (CheDoDemo.Bat)
+        {
+            ThongBaoDemo(thongBao);
+            return;
+        }
+        MessageBox.Show(thongBao, tieuDe, MessageBoxButtons.OK, MessageBoxIcon.Information);
+    }
+
+    public static bool HoiXacNhan(string thongBao)
+    {
+        if (CheDoDemo.Bat)
+        {
+            // Coi như đã chọn Yes để thao tác xóa trong video chạy tiếp.
+            ThongBaoDemo(thongBao);
+            return true;
+        }
+        return MessageBox.Show(thongBao, "Xác nhận", MessageBoxButtons.YesNo,
             MessageBoxIcon.Question) == DialogResult.Yes;
+    }
 
-    /// <summary>Tiêu đề lớn đầu mỗi form con.</summary>
+    /// <summary>Tiêu đề đầu mỗi form con.</summary>
     public static Label TaoTieuDeForm(string text) => new()
     {
         Text = text,
         Font = FontTieuDe,
-        ForeColor = Navy,
+        ForeColor = ChuChinh,
         Dock = DockStyle.Fill,
         TextAlign = ContentAlignment.MiddleLeft,
     };
@@ -184,6 +215,8 @@ public static class GiaoDien
         lbl.Margin = new Padding(0);
         oNhap.Dock = DockStyle.Top;
         oNhap.Height = 26;
+        // Tên truy cập giúp trình đọc màn hình và kiểm thử giao diện tìm đúng ô nhập.
+        oNhap.AccessibleName = nhan;
         panel.Controls.Add(oNhap);
         panel.Controls.Add(lbl);
         return panel;
@@ -217,13 +250,10 @@ public static class GiaoDien
             Padding = new Padding(0, 6, 0, 0),
             WrapContents = true,
         };
-        var btnThem = TaoNutChinh("Thêm", 104);
-        btnThem.BackColor = ColorTranslator.FromHtml("#159947");
-        var btnSua = TaoNutChinh("Sửa", 104);
-        btnSua.BackColor = ColorTranslator.FromHtml("#E67E22");
-        var btnXoa = TaoNutChinh("Xóa", 104);
-        btnXoa.BackColor = Do;
-        var btnLamMoi = TaoNutPhu("Làm mới", 104);
+        var btnThem = TaoNut("Thêm", 100);
+        var btnSua = TaoNut("Sửa", 100);
+        var btnXoa = TaoNut("Xóa", 100);
+        var btnLamMoi = TaoNut("Làm mới", 100);
         btnThem.Click += khiThem;
         btnSua.Click += khiSua;
         btnXoa.Click += khiXoa;
@@ -262,20 +292,20 @@ public static class GiaoDien
         }
     }
 
-    /// <summary>Bố cục chuẩn form quản lý: tiêu đề, thanh tìm kiếm, lưới + form nhập.</summary>
+    /// <summary>Bố cục chuẩn form quản lý: tiêu đề, thanh tìm kiếm, form nhập và lưới.</summary>
     public static TableLayoutPanel TaoBoCucForm(
         string tieuDe, Control thanhTimKiem, Control luoi, Control formNhap)
     {
         var boCuc = new TableLayoutPanel
         {
             Dock = DockStyle.Fill,
-            Padding = new Padding(18, 2, 18, 10),
+            Padding = new Padding(14, 2, 14, 10),
             ColumnCount = 1,
             RowCount = 3,
             BackColor = Nen,
         };
-        boCuc.RowStyles.Add(new RowStyle(SizeType.Absolute, 38F));
-        boCuc.RowStyles.Add(new RowStyle(SizeType.Absolute, 46F));
+        boCuc.RowStyles.Add(new RowStyle(SizeType.Absolute, 34F));
+        boCuc.RowStyles.Add(new RowStyle(SizeType.Absolute, 44F));
         boCuc.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
 
         var vungChinh = new TableLayoutPanel
@@ -308,7 +338,7 @@ public static class GiaoDien
         return boCuc;
     }
 
-    /// <summary>Thanh tìm kiếm: ô từ khóa, nút Tìm, và các hộp lọc kèm theo.</summary>
+    /// <summary>Thanh tìm kiếm: ô từ khóa, nút Tìm kiếm, và các hộp lọc kèm theo.</summary>
     public static Panel TaoThanhTimKiem(TextBox oTuKhoa, string goiY,
         EventHandler khiTim, params Control[] boLoc)
     {
@@ -321,10 +351,11 @@ public static class GiaoDien
 
         // Nhiều hộp lọc (tab Điểm) thì thu hẹp để vừa một hàng ở 1024x768.
         oTuKhoa.Width = boLoc.Length >= 3 ? 180 : 240;
-        oTuKhoa.Height = 32;
+        oTuKhoa.Height = 30;
         oTuKhoa.Font = FontThuong;
         oTuKhoa.PlaceholderText = goiY;
-        oTuKhoa.Margin = new Padding(0, 0, 10, 0);
+        oTuKhoa.AccessibleName = "Ô tìm kiếm";
+        oTuKhoa.Margin = new Padding(0, 0, 8, 0);
         oTuKhoa.KeyDown += (_, e) =>
         {
             if (e.KeyCode == Keys.Enter)
@@ -334,8 +365,7 @@ public static class GiaoDien
             }
         };
 
-        var btnTim = TaoNutChinh("Tìm kiếm", boLoc.Length >= 3 ? 104 : 118);
-        btnTim.Height = 32;
+        var btnTim = TaoNut("Tìm kiếm", boLoc.Length >= 3 ? 100 : 110);
         btnTim.Click += khiTim;
 
         thanh.Controls.Add(oTuKhoa);
@@ -343,8 +373,8 @@ public static class GiaoDien
         foreach (var loc in boLoc)
         {
             loc.Width = boLoc.Length >= 3 ? 145 : 180;
-            loc.Height = 32;
-            loc.Margin = new Padding(0, 0, 10, 0);
+            loc.Height = 30;
+            loc.Margin = new Padding(0, 0, 8, 0);
             thanh.Controls.Add(loc);
         }
         return thanh;

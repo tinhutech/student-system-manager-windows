@@ -40,7 +40,7 @@ public static class TestDb
         GioiTinh = "Nữ",
         DiaChi = "Quận 3, TP.HCM",
         SoDienThoai = "0908888888",
-        Email = "gv999@truong.edu.vn",
+        Email = "gv999@hutech.edu.vn",
         HocVi = "Thạc sĩ",
     };
 
@@ -51,7 +51,7 @@ public static class TestDb
         TenKhoa = "Khoa kiểm thử",
         TruongKhoa = "Trưởng Khoa Mẫu",
         SoDienThoai = "0907777777",
-        Email = "khoa.test@truong.edu.vn",
+        Email = "khoa.test@hutech.edu.vn",
     };
 
     /// <summary>Môn học hợp lệ dùng cho các test thêm/sửa/xóa.</summary>

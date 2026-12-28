@@ -5,19 +5,15 @@ using StudentSystemManager.DAL;
 namespace StudentSystemManager.GUI;
 
 /// <summary>
-/// Form chính: menu, thanh điều hướng bên trái (6 chức năng + Báo Cáo),
-/// banner, thẻ thống kê, vùng nội dung nhúng các form con và thanh trạng thái.
+/// Form chính: menu phía trên, danh sách chức năng bên trái, dòng thống kê
+/// ngắn, vùng nội dung nhúng các form con và thanh trạng thái phía dưới.
 /// </summary>
 public class FrmChinh : Form
 {
     private readonly Func<QuanLySinhVienDbContext> _taoContext;
 
     private readonly Panel _vungNoiDung = new() { Dock = DockStyle.Fill, BackColor = GiaoDien.Nen };
-    private readonly Label _lblTongSinhVien = TaoSoLieu();
-    private readonly Label _lblTongLop = TaoSoLieu();
-    private readonly Label _lblTongKhoa = TaoSoLieu();
-    private readonly Label _lblTongGiaoVien = TaoSoLieu();
-    private readonly Label _lblTongMonHoc = TaoSoLieu();
+    private readonly Label _lblThongKe = new();
     private readonly Label _lblDongHo = new();
     private readonly ToolStripStatusLabel _lblTrangThai = new("Sẵn sàng");
     private readonly List<Button> _nutDieuHuong = new();
@@ -28,7 +24,7 @@ public class FrmChinh : Form
     {
         _taoContext = taoContext;
 
-        Text = "Student System Manager - Quản lý sinh viên";
+        Text = "Quản lý sinh viên";
         Font = GiaoDien.FontThuong;
         BackColor = GiaoDien.Nen;
         ClientSize = new Size(1280, 800);
@@ -45,6 +41,10 @@ public class FrmChinh : Form
         dongHo.Start();
         CapNhatDongHo();
 
+        // Chế độ demo chụp/quay: thông báo hiện trên thanh trạng thái
+        // thay vì hộp thoại, để video không bị chặn chờ bấm OK.
+        GiaoDien.ThongBaoTrangThai += thongBao => _lblTrangThai.Text = thongBao;
+
         Load += (_, _) =>
         {
             CapNhatThongKe();
@@ -58,9 +58,9 @@ public class FrmChinh : Form
     {
         var menu = new MenuStrip
         {
-            BackColor = Color.White,
+            BackColor = GiaoDien.Nen,
             Font = GiaoDien.FontThuong,
-            Padding = new Padding(8, 2, 0, 2),
+            Padding = new Padding(6, 2, 0, 2),
         };
 
         var heThong = new ToolStripMenuItem("Hệ Thống");
@@ -88,7 +88,7 @@ public class FrmChinh : Form
         chucNang.DropDownItems.Add("Báo Cáo", null, (_, _) => MoBaoCao());
 
         var timKiem = new ToolStripMenuItem("Tìm Kiếm");
-        timKiem.DropDownItems.Add(new ToolStripMenuItem("Tìm nhanh toàn cục...", null,
+        timKiem.DropDownItems.Add(new ToolStripMenuItem("Tìm nhanh...", null,
             (_, _) => MoTimKiemNhanh()) { ShortcutKeys = Keys.Control | Keys.F });
         timKiem.DropDownItems.Add(new ToolStripSeparator());
         timKiem.DropDownItems.Add("Tìm sinh viên", null, (_, _) => MoSinhVien());
@@ -99,20 +99,19 @@ public class FrmChinh : Form
         timKiem.DropDownItems.Add("Tìm điểm", null, (_, _) => MoDiem());
 
         var thongTin = new ToolStripMenuItem("Thông tin phần mềm");
-        thongTin.DropDownItems.Add("Giới thiệu", null, (_, _) => MessageBox.Show(
-            "STUDENT SYSTEM MANAGER\n\n" +
-            "Phần mềm quản lý sinh viên, giáo viên, lớp, khoa, môn học và điểm.\n" +
-            "Chức năng: xem, thêm, sửa, xóa, tìm kiếm, lọc, thống kê " +
-            "và xuất báo cáo PDF/Excel.\n" +
+        thongTin.DropDownItems.Add("Giới thiệu", null, (_, _) => GiaoDien.BaoThongTin(
+            "Phần mềm quản lý sinh viên\n\n" +
+            "Quản lý sinh viên, giáo viên, lớp, khoa, môn học và điểm.\n" +
+            "Chức năng: xem, thêm, sửa, xóa, tìm kiếm, lọc và xuất báo cáo PDF/Excel.\n" +
             "Cơ sở dữ liệu: SQL Server (QuanLySinhVien).\n" +
-            "Người dùng: Quản trị viên.",
-            "Thông tin phần mềm", MessageBoxButtons.OK, MessageBoxIcon.Information));
-        thongTin.DropDownItems.Add("Hướng dẫn sử dụng", null, (_, _) => MessageBox.Show(
-            "• Sinh Viên (F1), Giáo Viên (F2), Lớp (F3), Khoa (F4), Môn Học (F5), Điểm (F6).\n" +
-            "• Báo Cáo: Ctrl+P. Tìm nhanh toàn cục: Ctrl+F. Làm mới dữ liệu: Ctrl+R.\n" +
-            "• Bấm vào một dòng trên lưới để thông tin hiện lên ô nhập, sửa rồi bấm \"Sửa\".\n" +
-            "• Dữ liệu đang được dùng (lớp còn sinh viên, khoa còn lớp...) sẽ không xóa được.",
-            "Hướng dẫn sử dụng", MessageBoxButtons.OK, MessageBoxIcon.Information));
+            $"Người dùng: {ThongTinNguoiDung.HoTen} ({ThongTinNguoiDung.Email}).",
+            "Thông tin phần mềm"));
+        thongTin.DropDownItems.Add("Hướng dẫn sử dụng", null, (_, _) => GiaoDien.BaoThongTin(
+            "Sinh Viên (F1), Giáo Viên (F2), Lớp (F3), Khoa (F4), Môn Học (F5), Điểm (F6).\n" +
+            "Báo Cáo: Ctrl+P. Tìm nhanh: Ctrl+F. Làm mới dữ liệu: Ctrl+R.\n" +
+            "Bấm vào một dòng trên lưới để thông tin hiện lên ô nhập, sửa rồi bấm \"Sửa\".\n" +
+            "Dữ liệu đang được dùng (lớp còn sinh viên, khoa còn lớp...) sẽ không xóa được.",
+            "Hướng dẫn sử dụng"));
 
         menu.Items.AddRange(new ToolStripItem[] { heThong, chucNang, timKiem, thongTin });
         MainMenuStrip = menu;
@@ -126,34 +125,27 @@ public class FrmChinh : Form
         var thanhBen = new Panel
         {
             Dock = DockStyle.Left,
-            Width = 196,
-            BackColor = GiaoDien.Navy,
-            Padding = new Padding(12, 14, 12, 12),
+            Width = 190,
+            BackColor = GiaoDien.NenThanhBen,
+            Padding = new Padding(10, 12, 10, 10),
         };
 
         var lblTen = new Label
         {
-            Text = "CHỨC NĂNG CHÍNH",
-            Font = new Font("Segoe UI", 11F, FontStyle.Bold),
-            ForeColor = Color.White,
+            Text = "Chức năng",
+            Font = GiaoDien.FontDam,
+            ForeColor = GiaoDien.ChuChinh,
             Dock = DockStyle.Top,
-            Height = 30,
-        };
-
-        var gachDo = new Panel
-        {
-            Dock = DockStyle.Top,
-            Height = 4,
-            BackColor = GiaoDien.Do,
+            Height = 28,
         };
 
         var lblNguoiDung = new Label
         {
-            Text = "Người dùng: Quản trị viên",
-            Font = new Font("Segoe UI", 9.5F),
-            ForeColor = ColorTranslator.FromHtml("#C9D6EE"),
+            Text = $"{ThongTinNguoiDung.HoTen}\n{ThongTinNguoiDung.Email}",
+            Font = new Font("Segoe UI", 9F),
+            ForeColor = GiaoDien.XamChu,
             Dock = DockStyle.Bottom,
-            Height = 24,
+            Height = 40,
         };
 
         // Thêm theo thứ tự ngược vì Dock Top xếp chồng từ trên xuống.
@@ -164,7 +156,6 @@ public class FrmChinh : Form
         thanhBen.Controls.Add(TaoNutDieuHuong("Lớp", () => MoLop()));
         thanhBen.Controls.Add(TaoNutDieuHuong("Giáo Viên", () => MoGiaoVien()));
         thanhBen.Controls.Add(TaoNutDieuHuong("Sinh Viên", () => MoSinhVien()));
-        thanhBen.Controls.Add(gachDo);
         thanhBen.Controls.Add(lblTen);
         thanhBen.Controls.Add(lblNguoiDung);
         return thanhBen;
@@ -174,18 +165,19 @@ public class FrmChinh : Form
     {
         var nut = new Button
         {
-            Text = "   " + text,
+            Text = text,
             Dock = DockStyle.Top,
-            Height = 42,
-            Font = new Font("Segoe UI", 11F, FontStyle.Bold),
+            Height = 36,
+            Font = GiaoDien.FontThuong,
             FlatStyle = FlatStyle.Flat,
             TextAlign = ContentAlignment.MiddleLeft,
-            Cursor = Cursors.Hand,
-            BackColor = GiaoDien.Navy,
-            ForeColor = Color.White,
+            Padding = new Padding(10, 0, 0, 0),
+            BackColor = GiaoDien.NenThanhBen,
+            ForeColor = GiaoDien.ChuChinh,
+            Margin = new Padding(0, 0, 0, 2),
         };
         nut.FlatAppearance.BorderSize = 0;
-        nut.FlatAppearance.MouseOverBackColor = GiaoDien.NavyNhat;
+        nut.FlatAppearance.MouseOverBackColor = GiaoDien.NenDiChuot;
         nut.Click += (_, _) => khiBam();
         _nutDieuHuong.Add(nut);
         return nut;
@@ -197,8 +189,8 @@ public class FrmChinh : Form
         foreach (var nut in _nutDieuHuong)
         {
             var dangMo = nut.Text.Trim() == text;
-            nut.BackColor = dangMo ? Color.White : GiaoDien.Navy;
-            nut.ForeColor = dangMo ? GiaoDien.Navy : Color.White;
+            nut.BackColor = dangMo ? GiaoDien.NenDangChon : GiaoDien.NenThanhBen;
+            nut.Font = dangMo ? GiaoDien.FontDam : GiaoDien.FontThuong;
         }
     }
 
@@ -208,130 +200,58 @@ public class FrmChinh : Form
     {
         var vung = new Panel { Dock = DockStyle.Fill, BackColor = GiaoDien.Nen };
         vung.Controls.Add(_vungNoiDung);
-        vung.Controls.Add(TaoHangThongKe());
-        vung.Controls.Add(TaoBanner());
+        vung.Controls.Add(TaoDongThongKe());
         return vung;
     }
 
-    private Panel TaoBanner()
+    /// <summary>Dòng thống kê ngắn phía trên vùng nội dung, kèm đồng hồ.</summary>
+    private Panel TaoDongThongKe()
     {
-        var banner = new Panel
+        var dong = new Panel
         {
             Dock = DockStyle.Top,
-            Height = 64,
-            BackColor = GiaoDien.Navy,
-            Padding = new Padding(18, 8, 18, 6),
+            Height = 32,
+            BackColor = Color.White,
+            Padding = new Padding(14, 0, 14, 0),
         };
 
-        var lblTieuDe = new Label
-        {
-            Text = "STUDENT SYSTEM MANAGER",
-            Font = new Font("Segoe UI", 18F, FontStyle.Bold),
-            ForeColor = Color.White,
-            Dock = DockStyle.Top,
-            Height = 30,
-        };
+        _lblThongKe.Font = GiaoDien.FontThuong;
+        _lblThongKe.ForeColor = GiaoDien.ChuChinh;
+        _lblThongKe.Dock = DockStyle.Fill;
+        _lblThongKe.TextAlign = ContentAlignment.MiddleLeft;
 
-        var lblPhu = new Label
-        {
-            Text = "Phần mềm quản lý sinh viên — Windows Forms · SQL Server LocalDB",
-            Font = new Font("Segoe UI", 10.5F),
-            ForeColor = ColorTranslator.FromHtml("#C9D6EE"),
-            Dock = DockStyle.Top,
-            Height = 20,
-        };
-
-        _lblDongHo.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
-        _lblDongHo.ForeColor = Color.White;
+        _lblDongHo.Font = GiaoDien.FontThuong;
+        _lblDongHo.ForeColor = GiaoDien.XamChu;
         _lblDongHo.Dock = DockStyle.Right;
-        _lblDongHo.Width = 300;
+        _lblDongHo.Width = 260;
         _lblDongHo.TextAlign = ContentAlignment.MiddleRight;
 
-        var gachDo = new Panel
+        var duongKe = new Panel
         {
             Dock = DockStyle.Bottom,
-            Height = 3,
-            BackColor = GiaoDien.Do,
+            Height = 1,
+            BackColor = GiaoDien.Vien,
         };
 
-        banner.Controls.Add(_lblDongHo);
-        banner.Controls.Add(lblPhu);
-        banner.Controls.Add(lblTieuDe);
-        banner.Controls.Add(gachDo);
-        return banner;
+        dong.Controls.Add(_lblThongKe);
+        dong.Controls.Add(_lblDongHo);
+        dong.Controls.Add(duongKe);
+        return dong;
     }
-
-    private Panel TaoHangThongKe()
-    {
-        var hang = new TableLayoutPanel
-        {
-            Dock = DockStyle.Top,
-            Height = 84,
-            ColumnCount = 5,
-            RowCount = 1,
-            Padding = new Padding(18, 10, 6, 2),
-            BackColor = GiaoDien.Nen,
-        };
-        for (var i = 0; i < 5; i++)
-            hang.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20F));
-
-        hang.Controls.Add(TaoTheThongKe("Sinh viên", _lblTongSinhVien), 0, 0);
-        hang.Controls.Add(TaoTheThongKe("Lớp", _lblTongLop), 1, 0);
-        hang.Controls.Add(TaoTheThongKe("Khoa", _lblTongKhoa), 2, 0);
-        hang.Controls.Add(TaoTheThongKe("Giáo viên", _lblTongGiaoVien), 3, 0);
-        hang.Controls.Add(TaoTheThongKe("Môn học", _lblTongMonHoc), 4, 0);
-        return hang;
-    }
-
-    private static Panel TaoTheThongKe(string nhan, Label lblSoLieu)
-    {
-        var the = GiaoDien.TaoThe(10);
-        the.Dock = DockStyle.Fill;
-
-        var lblNhan = new Label
-        {
-            Text = nhan.ToUpperInvariant(),
-            Font = new Font("Segoe UI", 9F, FontStyle.Bold),
-            ForeColor = GiaoDien.XamChu,
-            Dock = DockStyle.Top,
-            Height = 20,
-        };
-
-        lblSoLieu.Dock = DockStyle.Fill;
-        lblSoLieu.TextAlign = ContentAlignment.MiddleLeft;
-
-        var gach = new Panel
-        {
-            Dock = DockStyle.Left,
-            Width = 5,
-            BackColor = GiaoDien.Do,
-        };
-
-        the.Controls.Add(lblSoLieu);
-        the.Controls.Add(lblNhan);
-        the.Controls.Add(gach);
-        return the;
-    }
-
-    private static Label TaoSoLieu() => new()
-    {
-        Text = "0",
-        Font = new Font("Segoe UI", 22F, FontStyle.Bold),
-        ForeColor = GiaoDien.Navy,
-    };
 
     private StatusStrip TaoThanhTrangThai()
     {
         var thanh = new StatusStrip
         {
-            BackColor = Color.White,
+            BackColor = GiaoDien.Nen,
             Font = GiaoDien.FontThuong,
         };
         _lblTrangThai.Spring = true;
         _lblTrangThai.TextAlign = ContentAlignment.MiddleLeft;
         thanh.Items.Add(_lblTrangThai);
         thanh.Items.Add(new ToolStripStatusLabel("Cơ sở dữ liệu: QuanLySinhVien"));
-        thanh.Items.Add(new ToolStripStatusLabel("Người dùng: Quản trị viên"));
+        thanh.Items.Add(new ToolStripStatusLabel(
+            $"{ThongTinNguoiDung.HoTen} - {ThongTinNguoiDung.Email}"));
         return thanh;
     }
 
@@ -342,42 +262,42 @@ public class FrmChinh : Form
         DanhDauMucDangMo(string.Empty);
         DongFormCon();
 
-        var panel = new Panel { Dock = DockStyle.Fill, Padding = new Padding(24, 8, 24, 24) };
-        var the = GiaoDien.TaoThe(28);
+        var panel = new Panel { Dock = DockStyle.Fill, Padding = new Padding(14, 12, 14, 14) };
+        var the = GiaoDien.TaoThe(20);
         the.Dock = DockStyle.Fill;
 
-        var lblChao = new Label
+        var lblTieuDe = new Label
         {
-            Text = "Xin chào, Quản trị viên",
-            Font = new Font("Segoe UI", 18F, FontStyle.Bold),
-            ForeColor = GiaoDien.Navy,
+            Text = "Trang chủ",
+            Font = GiaoDien.FontTieuDe,
+            ForeColor = GiaoDien.ChuChinh,
             Dock = DockStyle.Top,
-            Height = 40,
+            Height = 34,
         };
         var lblMoTa = new Label
         {
             Text =
-                "Chọn một chức năng ở thanh bên trái hoặc trên menu để bắt đầu:\n\n" +
-                "•  Sinh Viên (F1): xem, thêm, sửa, xóa, tìm kiếm và lọc sinh viên theo lớp.\n" +
-                "•  Giáo Viên (F2): quản lý giáo viên theo khoa, học vị.\n" +
-                "•  Lớp (F3) và Khoa (F4): quản lý lớp học, khoa đào tạo.\n" +
-                "•  Môn Học (F5): quản lý môn học, tín chỉ, số tiết, học kỳ.\n" +
-                "•  Điểm (F6): nhập điểm quá trình, cuối kỳ; tổng kết và xếp loại tự tính.\n" +
-                "•  Báo Cáo (Ctrl+P): xem trước và xuất danh sách, bảng điểm ra PDF, Excel.\n" +
-                "•  Tìm nhanh toàn cục (Ctrl+F): tìm sinh viên, giáo viên, lớp, môn học.\n\n" +
-                "Số liệu thống kê ở trên được cập nhật ngay sau mỗi thao tác.",
-            Font = new Font("Segoe UI", 11.5F),
-            ForeColor = ColorTranslator.FromHtml("#33455F"),
+                $"Xin chào {ThongTinNguoiDung.HoTen}.\n\n" +
+                "Chọn một chức năng ở danh sách bên trái hoặc trên menu:\n\n" +
+                "Sinh Viên (F1): xem, thêm, sửa, xóa, tìm kiếm và lọc sinh viên theo lớp.\n" +
+                "Giáo Viên (F2): quản lý giáo viên theo khoa, học vị.\n" +
+                "Lớp (F3) và Khoa (F4): quản lý lớp học, khoa đào tạo.\n" +
+                "Môn Học (F5): quản lý môn học, tín chỉ, số tiết, học kỳ.\n" +
+                "Điểm (F6): nhập điểm quá trình, cuối kỳ; tổng kết và xếp loại tự tính.\n" +
+                "Báo Cáo (Ctrl+P): xem trước và xuất danh sách, bảng điểm ra PDF, Excel.\n" +
+                "Tìm nhanh (Ctrl+F): tìm sinh viên, giáo viên, lớp, khoa, môn học, điểm.",
+            Font = new Font("Segoe UI", 10.5F),
+            ForeColor = GiaoDien.ChuChinh,
             Dock = DockStyle.Fill,
         };
 
         the.Controls.Add(lblMoTa);
-        the.Controls.Add(lblChao);
+        the.Controls.Add(lblTieuDe);
         panel.Controls.Add(the);
 
         _vungNoiDung.Controls.Clear();
         _vungNoiDung.Controls.Add(panel);
-        Text = "Student System Manager - Trang chủ";
+        Text = "Quản lý sinh viên - Trang chủ";
         _lblTrangThai.Text = "Trang chủ";
     }
 
@@ -415,7 +335,7 @@ public class FrmChinh : Form
         _vungNoiDung.Controls.Clear();
         _vungNoiDung.Controls.Add(formCon);
         formCon.Show();
-        Text = $"Student System Manager - {tenMuc}";
+        Text = $"Quản lý sinh viên - {tenMuc}";
         _lblTrangThai.Text = $"Đang mở: {tenMuc}";
     }
 
@@ -473,11 +393,10 @@ public class FrmChinh : Form
         {
             using var context = _taoContext();
             var thongKe = new SinhVienService(context).LayThongKe();
-            _lblTongSinhVien.Text = thongKe.TongSinhVien.ToString();
-            _lblTongLop.Text = thongKe.TongLop.ToString();
-            _lblTongKhoa.Text = thongKe.TongKhoa.ToString();
-            _lblTongGiaoVien.Text = thongKe.TongGiaoVien.ToString();
-            _lblTongMonHoc.Text = thongKe.TongMonHoc.ToString();
+            _lblThongKe.Text =
+                $"Sinh viên: {thongKe.TongSinhVien}    Lớp: {thongKe.TongLop}    " +
+                $"Khoa: {thongKe.TongKhoa}    Giáo viên: {thongKe.TongGiaoVien}    " +
+                $"Môn học: {thongKe.TongMonHoc}";
         }
         catch (Exception ex)
         {
@@ -488,6 +407,6 @@ public class FrmChinh : Form
     private void CapNhatDongHo()
     {
         var vanHoa = CultureInfo.GetCultureInfo("vi-VN");
-        _lblDongHo.Text = DateTime.Now.ToString("dddd, dd/MM/yyyy\nHH:mm:ss", vanHoa);
+        _lblDongHo.Text = DateTime.Now.ToString("dddd, dd/MM/yyyy HH:mm:ss", vanHoa);
     }
 }

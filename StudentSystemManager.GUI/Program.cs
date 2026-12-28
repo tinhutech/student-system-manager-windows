@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
+using StudentSystemManager.BUS;
 using StudentSystemManager.DAL;
 
 namespace StudentSystemManager.GUI;
@@ -29,6 +30,13 @@ internal static class Program
         }
         catch (Exception ex)
         {
+            if (CheDoDemo.Bat)
+            {
+                CheDoDemo.GhiLog(
+                    "Không kết nối được tới cơ sở dữ liệu SQL Server: " +
+                    (ex.InnerException?.Message ?? ex.Message));
+                return;
+            }
             MessageBox.Show(
                 "Không kết nối được tới cơ sở dữ liệu SQL Server.\n\n" +
                 "Cách khắc phục:\n" +
@@ -67,6 +75,13 @@ internal static class Program
         }
         catch (Exception ex)
         {
+            if (CheDoDemo.Bat)
+            {
+                CheDoDemo.GhiLog(
+                    "File appsettings.json bị lỗi, dùng chuỗi kết nối mặc định: " +
+                    ex.Message);
+                return macDinh;
+            }
             MessageBox.Show(
                 "File appsettings.json bị lỗi nên chương trình dùng chuỗi kết nối mặc định.\n\n" +
                 $"Chi tiết lỗi: {ex.Message}",

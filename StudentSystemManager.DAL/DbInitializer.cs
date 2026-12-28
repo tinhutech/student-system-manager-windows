@@ -43,10 +43,10 @@ public static class DbInitializer
 
     public static List<Khoa> TaoDanhSachKhoa() => new()
     {
-        new Khoa { MaKhoa = "CNTT", TenKhoa = "Công nghệ thông tin", TruongKhoa = "Nguyễn Minh Tuấn", SoDienThoai = "0901000001", Email = "khoa.cntt@truong.edu.vn" },
-        new Khoa { MaKhoa = "QTKD", TenKhoa = "Quản trị kinh doanh", TruongKhoa = "Trần Thu Hiền", SoDienThoai = "0901000002", Email = "khoa.qtkd@truong.edu.vn" },
-        new Khoa { MaKhoa = "NNA", TenKhoa = "Ngôn ngữ Anh", TruongKhoa = "Lê Phương Anh", SoDienThoai = "0901000003", Email = "khoa.nna@truong.edu.vn" },
-        new Khoa { MaKhoa = "KTXD", TenKhoa = "Kỹ thuật xây dựng", TruongKhoa = "Phạm Văn Hùng", SoDienThoai = "0901000004", Email = "khoa.ktxd@truong.edu.vn" },
+        new Khoa { MaKhoa = "CNTT", TenKhoa = "Công nghệ thông tin", TruongKhoa = "Nguyễn Minh Tuấn", SoDienThoai = "0901000001", Email = "khoa.cntt@hutech.edu.vn" },
+        new Khoa { MaKhoa = "QTKD", TenKhoa = "Quản trị kinh doanh", TruongKhoa = "Trần Thu Hiền", SoDienThoai = "0901000002", Email = "khoa.qtkd@hutech.edu.vn" },
+        new Khoa { MaKhoa = "NNA", TenKhoa = "Ngôn ngữ Anh", TruongKhoa = "Lê Phương Anh", SoDienThoai = "0901000003", Email = "khoa.nna@hutech.edu.vn" },
+        new Khoa { MaKhoa = "KTXD", TenKhoa = "Kỹ thuật xây dựng", TruongKhoa = "Phạm Văn Hùng", SoDienThoai = "0901000004", Email = "khoa.ktxd@hutech.edu.vn" },
     };
 
     public static List<Lop> TaoDanhSachLop() => new()
@@ -98,16 +98,16 @@ public static class DbInitializer
 
     public static List<GiaoVien> TaoDanhSachGiaoVien() => new()
     {
-        Gv("GV001", "Nguyễn Minh Tuấn", "CNTT", 1980, 5, 12, "Nam", "Quận 1, TP.HCM", "0902111001", "gv001@truong.edu.vn", "Tiến sĩ"),
-        Gv("GV002", "Trần Khánh Linh", "CNTT", 1988, 9, 3, "Nữ", "Quận 3, TP.HCM", "0902111002", "gv002@truong.edu.vn", "Thạc sĩ"),
-        Gv("GV003", "Lê Văn Đức", "CNTT", 1985, 2, 20, "Nam", "Bình Thạnh, TP.HCM", "0902111003", "gv003@truong.edu.vn", "Thạc sĩ"),
-        Gv("GV004", "Phạm Thu Trang", "CNTT", 1990, 11, 15, "Nữ", "Gò Vấp, TP.HCM", "0902111004", "gv004@truong.edu.vn", "Thạc sĩ"),
-        Gv("GV005", "Trần Thu Hiền", "QTKD", 1982, 7, 8, "Nữ", "Quận 5, TP.HCM", "0902111005", "gv005@truong.edu.vn", "Tiến sĩ"),
-        Gv("GV006", "Ngô Quốc Bảo", "QTKD", 1987, 4, 25, "Nam", "Quận 10, TP.HCM", "0902111006", "gv006@truong.edu.vn", "Thạc sĩ"),
-        Gv("GV007", "Lê Phương Anh", "NNA", 1984, 12, 1, "Nữ", "Phú Nhuận, TP.HCM", "0902111007", "gv007@truong.edu.vn", "Tiến sĩ"),
-        Gv("GV008", "Đỗ Thanh Tùng", "NNA", 1991, 6, 18, "Nam", "Tân Bình, TP.HCM", "0902111008", "gv008@truong.edu.vn", "Thạc sĩ"),
-        Gv("GV009", "Phạm Văn Hùng", "KTXD", 1978, 3, 30, "Nam", "Quận 7, TP.HCM", "0902111009", "gv009@truong.edu.vn", "Tiến sĩ"),
-        Gv("GV010", "Vũ Ngọc Mai", "KTXD", 1989, 10, 9, "Nữ", "TP. Thủ Đức, TP.HCM", "0902111010", "gv010@truong.edu.vn", "Thạc sĩ"),
+        Gv("GV001", "Nguyễn Minh Tuấn", "CNTT", 1980, 5, 12, "Nam", "Quận 1, TP.HCM", "0902111001", "gv001@hutech.edu.vn", "Tiến sĩ"),
+        Gv("GV002", "Trần Khánh Linh", "CNTT", 1988, 9, 3, "Nữ", "Quận 3, TP.HCM", "0902111002", "gv002@hutech.edu.vn", "Thạc sĩ"),
+        Gv("GV003", "Lê Văn Đức", "CNTT", 1985, 2, 20, "Nam", "Bình Thạnh, TP.HCM", "0902111003", "gv003@hutech.edu.vn", "Thạc sĩ"),
+        Gv("GV004", "Phạm Thu Trang", "CNTT", 1990, 11, 15, "Nữ", "Gò Vấp, TP.HCM", "0902111004", "gv004@hutech.edu.vn", "Thạc sĩ"),
+        Gv("GV005", "Trần Thu Hiền", "QTKD", 1982, 7, 8, "Nữ", "Quận 5, TP.HCM", "0902111005", "gv005@hutech.edu.vn", "Tiến sĩ"),
+        Gv("GV006", "Ngô Quốc Bảo", "QTKD", 1987, 4, 25, "Nam", "Quận 10, TP.HCM", "0902111006", "gv006@hutech.edu.vn", "Thạc sĩ"),
+        Gv("GV007", "Lê Phương Anh", "NNA", 1984, 12, 1, "Nữ", "Phú Nhuận, TP.HCM", "0902111007", "gv007@hutech.edu.vn", "Tiến sĩ"),
+        Gv("GV008", "Đỗ Thanh Tùng", "NNA", 1991, 6, 18, "Nam", "Tân Bình, TP.HCM", "0902111008", "gv008@hutech.edu.vn", "Thạc sĩ"),
+        Gv("GV009", "Phạm Văn Hùng", "KTXD", 1978, 3, 30, "Nam", "Quận 7, TP.HCM", "0902111009", "gv009@hutech.edu.vn", "Tiến sĩ"),
+        Gv("GV010", "Vũ Ngọc Mai", "KTXD", 1989, 10, 9, "Nữ", "TP. Thủ Đức, TP.HCM", "0902111010", "gv010@hutech.edu.vn", "Thạc sĩ"),
     };
 
     public static List<MonHoc> TaoDanhSachMonHoc() => new()

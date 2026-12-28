@@ -21,7 +21,7 @@ public class FrmBaoCao : Form
     private readonly Label _lblTong = new()
     {
         Font = GiaoDien.FontDam,
-        ForeColor = GiaoDien.Navy,
+        ForeColor = GiaoDien.ChuChinh,
         Dock = DockStyle.Fill,
         TextAlign = ContentAlignment.MiddleLeft,
     };
@@ -393,14 +393,27 @@ public class FrmBaoCao : Form
             _ => "ThongKeXepLoai",
         };
 
-        using var hopThoai = new SaveFileDialog
+        string duongDanXuat;
+        if (CheDoDemo.Bat)
         {
-            Title = pdf ? "Xuất báo cáo PDF" : "Xuất báo cáo Excel",
-            Filter = pdf ? "File PDF (*.pdf)|*.pdf" : "File Excel (*.xlsx)|*.xlsx",
-            FileName = $"{tenGoiY}_{DateTime.Now:yyyyMMdd_HHmm}.{duoiFile}",
-        };
-        if (hopThoai.ShowDialog(this) != DialogResult.OK)
-            return;
+            // Chế độ demo chụp/quay: xuất thẳng vào thư mục artifact,
+            // không mở hộp thoại lưu file để video không bị chặn.
+            Directory.CreateDirectory(CheDoDemo.ThuMucXuat);
+            duongDanXuat = CheDoDemo.DuongDanXuatBaoCao(pdf);
+            CheDoDemo.GhiLog($"Xuất báo cáo {(pdf ? "PDF" : "Excel")} ra: {duongDanXuat}");
+        }
+        else
+        {
+            using var hopThoai = new SaveFileDialog
+            {
+                Title = pdf ? "Xuất báo cáo PDF" : "Xuất báo cáo Excel",
+                Filter = pdf ? "File PDF (*.pdf)|*.pdf" : "File Excel (*.xlsx)|*.xlsx",
+                FileName = $"{tenGoiY}_{DateTime.Now:yyyyMMdd_HHmm}.{duoiFile}",
+            };
+            if (hopThoai.ShowDialog(this) != DialogResult.OK)
+                return;
+            duongDanXuat = hopThoai.FileName;
+        }
 
         try
         {
@@ -409,25 +422,25 @@ public class FrmBaoCao : Form
             var ketQua = (loai, pdf) switch
             {
                 (0 or 1, true) => report.XuatDanhSachSinhVienPdf(
-                    hopThoai.FileName, _duLieuSinhVien, _tieuDeHienTai),
+                    duongDanXuat, _duLieuSinhVien, _tieuDeHienTai),
                 (0 or 1, false) => report.XuatDanhSachSinhVienExcel(
-                    hopThoai.FileName, _duLieuSinhVien, _tieuDeHienTai),
+                    duongDanXuat, _duLieuSinhVien, _tieuDeHienTai),
                 (2, true) => report.XuatDanhSachLopPdf(
-                    hopThoai.FileName, _duLieuLop, _tieuDeHienTai),
+                    duongDanXuat, _duLieuLop, _tieuDeHienTai),
                 (2, false) => report.XuatDanhSachLopExcel(
-                    hopThoai.FileName, _duLieuLop, _tieuDeHienTai),
+                    duongDanXuat, _duLieuLop, _tieuDeHienTai),
                 (3 or 4, true) => report.XuatDanhSachGiaoVienPdf(
-                    hopThoai.FileName, _duLieuGiaoVien, _tieuDeHienTai),
+                    duongDanXuat, _duLieuGiaoVien, _tieuDeHienTai),
                 (3 or 4, false) => report.XuatDanhSachGiaoVienExcel(
-                    hopThoai.FileName, _duLieuGiaoVien, _tieuDeHienTai),
+                    duongDanXuat, _duLieuGiaoVien, _tieuDeHienTai),
                 (5 or 6 or 7, true) => report.XuatBangDiemPdf(
-                    hopThoai.FileName, _duLieuDiem, _tieuDeHienTai),
+                    duongDanXuat, _duLieuDiem, _tieuDeHienTai),
                 (5 or 6 or 7, false) => report.XuatBangDiemExcel(
-                    hopThoai.FileName, _duLieuDiem, _tieuDeHienTai),
+                    duongDanXuat, _duLieuDiem, _tieuDeHienTai),
                 (_, true) => report.XuatThongKeXepLoaiPdf(
-                    hopThoai.FileName, _duLieuXepLoai, _tieuDeHienTai),
+                    duongDanXuat, _duLieuXepLoai, _tieuDeHienTai),
                 _ => report.XuatThongKeXepLoaiExcel(
-                    hopThoai.FileName, _duLieuXepLoai, _tieuDeHienTai),
+                    duongDanXuat, _duLieuXepLoai, _tieuDeHienTai),
             };
 
             GiaoDien.BaoThanhCong(

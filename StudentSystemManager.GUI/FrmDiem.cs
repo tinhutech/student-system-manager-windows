@@ -29,14 +29,14 @@ public class FrmDiem : Form
     private readonly Label _lblKetQua = new()
     {
         Font = new Font("Segoe UI", 11F, FontStyle.Bold),
-        ForeColor = GiaoDien.Navy,
+        ForeColor = GiaoDien.ChuChinh,
         Dock = DockStyle.Top,
         Height = 24,
     };
     private readonly Label _lblTong = new()
     {
         Font = GiaoDien.FontDam,
-        ForeColor = GiaoDien.Navy,
+        ForeColor = GiaoDien.ChuChinh,
         Dock = DockStyle.Top,
         Height = 22,
     };

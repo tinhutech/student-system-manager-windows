@@ -32,7 +32,7 @@ public class FrmSinhVien : Form
     private readonly Label _lblTong = new()
     {
         Font = GiaoDien.FontDam,
-        ForeColor = GiaoDien.Navy,
+        ForeColor = GiaoDien.ChuChinh,
         Dock = DockStyle.Top,
         Height = 22,
     };

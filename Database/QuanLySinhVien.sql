@@ -122,10 +122,10 @@ GO
 -- Khoa: 4 dòng
 INSERT INTO dbo.Khoa (MaKhoa, TenKhoa, TruongKhoa, SoDienThoai, Email)
 SELECT v.* FROM (VALUES
-    (N'CNTT', N'Công nghệ thông tin', N'Nguyễn Minh Tuấn', N'0901000001', N'khoa.cntt@truong.edu.vn'),
-    (N'QTKD', N'Quản trị kinh doanh', N'Trần Thu Hiền', N'0901000002', N'khoa.qtkd@truong.edu.vn'),
-    (N'NNA', N'Ngôn ngữ Anh', N'Lê Phương Anh', N'0901000003', N'khoa.nna@truong.edu.vn'),
-    (N'KTXD', N'Kỹ thuật xây dựng', N'Phạm Văn Hùng', N'0901000004', N'khoa.ktxd@truong.edu.vn')
+    (N'CNTT', N'Công nghệ thông tin', N'Nguyễn Minh Tuấn', N'0901000001', N'khoa.cntt@hutech.edu.vn'),
+    (N'QTKD', N'Quản trị kinh doanh', N'Trần Thu Hiền', N'0901000002', N'khoa.qtkd@hutech.edu.vn'),
+    (N'NNA', N'Ngôn ngữ Anh', N'Lê Phương Anh', N'0901000003', N'khoa.nna@hutech.edu.vn'),
+    (N'KTXD', N'Kỹ thuật xây dựng', N'Phạm Văn Hùng', N'0901000004', N'khoa.ktxd@hutech.edu.vn')
 ) AS v (MaKhoa, TenKhoa, TruongKhoa, SoDienThoai, Email)
 WHERE NOT EXISTS (SELECT 1 FROM dbo.Khoa t WHERE t.MaKhoa = v.MaKhoa);
 GO
@@ -179,16 +179,16 @@ GO
 -- GiaoVien: 10 dòng
 INSERT INTO dbo.GiaoVien (MaGiaoVien, HoTen, MaKhoa, NgaySinh, GioiTinh, DiaChi, SoDienThoai, Email, HocVi)
 SELECT v.* FROM (VALUES
-    (N'GV001', N'Nguyễn Minh Tuấn', N'CNTT', '1980-05-12', N'Nam', N'Quận 1, TP.HCM', N'0902111001', N'gv001@truong.edu.vn', N'Tiến sĩ'),
-    (N'GV002', N'Trần Khánh Linh', N'CNTT', '1988-09-03', N'Nữ', N'Quận 3, TP.HCM', N'0902111002', N'gv002@truong.edu.vn', N'Thạc sĩ'),
-    (N'GV003', N'Lê Văn Đức', N'CNTT', '1985-02-20', N'Nam', N'Bình Thạnh, TP.HCM', N'0902111003', N'gv003@truong.edu.vn', N'Thạc sĩ'),
-    (N'GV004', N'Phạm Thu Trang', N'CNTT', '1990-11-15', N'Nữ', N'Gò Vấp, TP.HCM', N'0902111004', N'gv004@truong.edu.vn', N'Thạc sĩ'),
-    (N'GV005', N'Trần Thu Hiền', N'QTKD', '1982-07-08', N'Nữ', N'Quận 5, TP.HCM', N'0902111005', N'gv005@truong.edu.vn', N'Tiến sĩ'),
-    (N'GV006', N'Ngô Quốc Bảo', N'QTKD', '1987-04-25', N'Nam', N'Quận 10, TP.HCM', N'0902111006', N'gv006@truong.edu.vn', N'Thạc sĩ'),
-    (N'GV007', N'Lê Phương Anh', N'NNA', '1984-12-01', N'Nữ', N'Phú Nhuận, TP.HCM', N'0902111007', N'gv007@truong.edu.vn', N'Tiến sĩ'),
-    (N'GV008', N'Đỗ Thanh Tùng', N'NNA', '1991-06-18', N'Nam', N'Tân Bình, TP.HCM', N'0902111008', N'gv008@truong.edu.vn', N'Thạc sĩ'),
-    (N'GV009', N'Phạm Văn Hùng', N'KTXD', '1978-03-30', N'Nam', N'Quận 7, TP.HCM', N'0902111009', N'gv009@truong.edu.vn', N'Tiến sĩ'),
-    (N'GV010', N'Vũ Ngọc Mai', N'KTXD', '1989-10-09', N'Nữ', N'TP. Thủ Đức, TP.HCM', N'0902111010', N'gv010@truong.edu.vn', N'Thạc sĩ')
+    (N'GV001', N'Nguyễn Minh Tuấn', N'CNTT', '1980-05-12', N'Nam', N'Quận 1, TP.HCM', N'0902111001', N'gv001@hutech.edu.vn', N'Tiến sĩ'),
+    (N'GV002', N'Trần Khánh Linh', N'CNTT', '1988-09-03', N'Nữ', N'Quận 3, TP.HCM', N'0902111002', N'gv002@hutech.edu.vn', N'Thạc sĩ'),
+    (N'GV003', N'Lê Văn Đức', N'CNTT', '1985-02-20', N'Nam', N'Bình Thạnh, TP.HCM', N'0902111003', N'gv003@hutech.edu.vn', N'Thạc sĩ'),
+    (N'GV004', N'Phạm Thu Trang', N'CNTT', '1990-11-15', N'Nữ', N'Gò Vấp, TP.HCM', N'0902111004', N'gv004@hutech.edu.vn', N'Thạc sĩ'),
+    (N'GV005', N'Trần Thu Hiền', N'QTKD', '1982-07-08', N'Nữ', N'Quận 5, TP.HCM', N'0902111005', N'gv005@hutech.edu.vn', N'Tiến sĩ'),
+    (N'GV006', N'Ngô Quốc Bảo', N'QTKD', '1987-04-25', N'Nam', N'Quận 10, TP.HCM', N'0902111006', N'gv006@hutech.edu.vn', N'Thạc sĩ'),
+    (N'GV007', N'Lê Phương Anh', N'NNA', '1984-12-01', N'Nữ', N'Phú Nhuận, TP.HCM', N'0902111007', N'gv007@hutech.edu.vn', N'Tiến sĩ'),
+    (N'GV008', N'Đỗ Thanh Tùng', N'NNA', '1991-06-18', N'Nam', N'Tân Bình, TP.HCM', N'0902111008', N'gv008@hutech.edu.vn', N'Thạc sĩ'),
+    (N'GV009', N'Phạm Văn Hùng', N'KTXD', '1978-03-30', N'Nam', N'Quận 7, TP.HCM', N'0902111009', N'gv009@hutech.edu.vn', N'Tiến sĩ'),
+    (N'GV010', N'Vũ Ngọc Mai', N'KTXD', '1989-10-09', N'Nữ', N'TP. Thủ Đức, TP.HCM', N'0902111010', N'gv010@hutech.edu.vn', N'Thạc sĩ')
 ) AS v (MaGiaoVien, HoTen, MaKhoa, NgaySinh, GioiTinh, DiaChi, SoDienThoai, Email, HocVi)
 WHERE NOT EXISTS (SELECT 1 FROM dbo.GiaoVien t WHERE t.MaGiaoVien = v.MaGiaoVien);
 GO

@@ -220,7 +220,7 @@ public static class KiemTraDuLieu
             throw new ValidationException("Vui lòng nhập email.");
         if (email.Trim().Length > 100 ||
             !Regex.IsMatch(email.Trim(), @"^[^@\s]+@[^@\s]+\.[^@\s]+$"))
-            throw new ValidationException("Email không đúng định dạng, ví dụ ten@truong.edu.vn.");
+            throw new ValidationException("Email không đúng định dạng, ví dụ ten@hutech.edu.vn.");
     }
 
     /// <summary>Khóa học dạng YYYY-YYYY, năm kết thúc lớn hơn năm bắt đầu.</summary>
